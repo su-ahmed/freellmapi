@@ -1,0 +1,30 @@
+=== Ahmadiyya Bangla Redesign ===
+Requires at least: 5.6
+Requires PHP: 7.4
+Stable tag: 1.0.0
+License: GPLv2 or later
+
+New design, English version, dark mode and quick search for ahmadiyyabangla.org.
+
+== How it works ==
+The plugin takes each finished page of the current theme and rebuilds it in the new design. Posts, pages, menus, widgets and settings are read as they are. Nothing is written to the database. If a page does not look the way the plugin expects, the old page is shown unchanged.
+
+Keep the "ahmadiyyabangla" theme active. The plugin depends on it and also loads the two licensed Arabic and Urdu fonts from it.
+
+== Install ==
+1. Make a full backup. If you have a staging copy, do all of this there first.
+2. Plugins > Add New > Upload Plugin, choose the zip, Install, Activate.
+3. If the host or a plugin caches pages, clear that cache.
+4. Open the home page, /en/, one sermon, one book, the search and the Quran reader.
+
+== Go back ==
+Deactivate the plugin and clear any page cache. The old site is back exactly as it was.
+
+== English text ==
+lang/en.json holds the English for each Bangla phrase ("Bangla": "English"). Add a line for every new title, then run "php tests/check.php" to confirm the file still loads.
+lang/sermons.json holds the English sermon titles from alislam.org by date. A sermon that is not in the list yet is shown as "Friday Sermon, <date>".
+Pages whose full text has no English yet say so and link to the official English sermon or to Google Translate.
+assets/search-en.json is the list the English search looks through. Rebuild it with tests/search.php.
+
+== Credits ==
+Anek Bangla and Anek Latin by Ek Type, SIL Open Font License. Icons from Lucide (ISC) and Simple Icons (CC0).
