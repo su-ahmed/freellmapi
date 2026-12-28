@@ -1,0 +1,205 @@
+# Navigation, menus and information architecture
+Main menu|The menu items follow an order visitors already know|Moving them would cost regular visitors time|Keep the same items, order and destinations|C|S|H|D
+Library menu|The library dropdown depended on hovering|Hover does not exist on touch screens|Open it with a press or a key|C|S|H|D
+Dropdown origin|Menus appeared without a link to their button|The eye loses the connection|Grow each menu out of the control that opened it|M|M|M|D
+Closing menus|An open menu must be easy to dismiss|Trapped menus frustrate|Close on Escape, on an outside press or on a second press|H|S|H|D
+Focus return|Closing a menu can lose the keyboard position|The user must start over|Return focus to the button that opened it|H|S|H|D
+Arrow keys|Long menus are slow to tab through|Keyboard users expect arrows|Move between menu items with the up and down keys|M|S|M|D
+Phone menu|The phone menu was the desktop menu squeezed small|Tiny rows cause wrong taps|Use tall rows in two columns under the header|C|M|H|D
+Phone library|The library was a menu inside a menu on phones|Nested menus hide content|Show the library links openly below the main items|H|S|H|D
+Phone menu alignment|Main items were centred while library items were left-aligned|Mixed alignment slows scanning|Align both groups to the left|M|S|M|D
+Phone menu keys|Opening the phone menu by keyboard left focus behind it|The next Tab skipped the menu|Move focus to the first item when opened by keyboard|H|S|H|D
+Phone menu height|A long menu can exceed a small screen|Lower items become unreachable|Let the menu scroll inside the screen height|H|S|H|D
+Sticky header|The menu scrolled away on long sermons|Readers had to go back up|Keep one slim header in view|H|S|H|D
+Motto bar scroll|A tall fixed header takes reading space|Phones have little room|Let the motto bar scroll away and keep only the menu row|H|S|M|D
+Breadcrumbs|Page paths existed but looked like body text|People could not see where they were|Style the path as a small, clear line above the title|M|S|M|D
+Breadcrumb targets|Path links were only 20 pixels high|They are hard to press|Extend the pressable area to 44 pixels|H|S|M|D
+Home link|The home icon had no name on large screens|Screen readers said only "link"|Give it a hidden name|C|S|H|D
+Logo link|Visitors expect the logo to lead home|It is a universal habit|Link the emblem and name to the homepage in the current language|H|S|M|D
+Language switch|The switch must keep the visitor on the same page|Landing on the homepage loses their place|Link to the same address in the other language|C|S|H|D
+Language links|Links inside English pages could lead back to Bangla|Visitors would be switched without asking|Keep all inner links inside /en/|C|M|H|D
+Footer columns|Footer links were small and close together|Taps landed on the wrong link|Give each footer link a 44px row|H|S|M|D
+Back to top|Long archives need a quick way up|Scrolling back is slow|Show a small round button after some scrolling|M|S|M|D
+Archive years|A hundred years of sermons sit on one page|Finding a year took long scanning|Set years as an even grid grouped by Khalifa|H|S|H|D
+Tabs|Topic tabs wrapped untidily|The current topic was unclear|Use one moving highlight and full-height tabs|M|M|M|D
+Saved pages|Long books and articles are read over several visits|There was no way to return|Let visitors save pages in their own browser|M|M|H|D
+Saved order|Saved items may need their own order|A study list has a sequence|Allow reordering by hand or with arrow keys|L|M|L|D
+Skip link|Keyboard users pass the menu on every page|Dozens of extra key presses|Offer a skip link as the first stop|H|S|H|D
+Footer links|The footer mixes the community's sites with this site's pages|Visitors cannot tell what leaves the site|Keep the community links in their own titled group|M|S|M|D
+Old press address|An old link pointed to a wrong page by automatic guessing|Visitors landed on the wrong content|Point it directly to the press list|H|S|M|D
+Jalsa address|One Jalsa link had an incomplete address|It relied on a guess|Point it to the full address|M|S|M|D
+External links|Links to other sites opened without notice|People lose the site|Open community sites in a new tab as before and name them clearly|M|S|M|K
+Menu labels|"Ahmadiyyat", "Khilafat" and "Imam Mahdi" assume knowledge|Newcomers may not know the words|Consider a short "New here?" page linking the three, using approved text|M|M|M|R
+Library size|The library holds many kinds of content|One menu may not suit all needs|Review the library menu order against visitor statistics|M|S|M|R
+Hidden pages|Some pages are reachable only from old links|Good content is lost|List pages without any inbound link and place them in the menu tree|M|M|M|R
+Related books|Book pages end without a link to the author's other works|Readers of one book want the next|Keep the author line at the top as a link to the full list|M|S|M|D
+Next sermon|Sermon pages have no next or previous link|People listen in order|Consider next and previous links from the archive|M|M|M|R
+Menu overlap|Open search pushed the menu into the logo on laptops|Words sat on top of each other|Let the search slide over the menu|H|S|H|D
+Header width|The tagline wrapped to three lines at common laptop widths|The header looked broken|Show it only where it fits|H|S|M|D
+Current section|Sub-pages do not highlight their main menu item|The menu is less helpful inside sections|Rely on breadcrumbs now; review highlighting for child pages later|L|S|L|R
+Address structure|Addresses are shared in books and messages|Changing them breaks old links|Keep every Bangla address exactly as it was|C|S|H|D
+Menu without scripts|A failed script can disable a menu|Navigation must never depend on it|Keep main links as plain links that work without scripts on large screens|H|S|M|D
+# Buttons, controls and interaction quality
+Button system|Buttons came in many framework colours|Visitors could not tell which was important|Use one main, one soft and one text style|C|M|H|D
+Main button|The key action needs a stronger surface|It should be found at a glance|Use solid amber with dark text|H|S|H|D
+Soft button|Secondary actions looked as strong as the main one|Choices became harder|Use a light green tint with green text|H|S|M|D
+Text button|Small links such as "See all" do not need a box|Extra boxes add clutter|Use bold green text aligned to the title|M|S|M|D
+Icon button|Icon controls had no shared size|The header looked uneven|Use one round shape at 44 to 46 pixels|H|S|M|D
+Press feedback|Buttons gave no sign of being pressed|People press twice|Shrink slightly at once on press|C|S|H|D
+Press depth|The main button should feel physical|Touch has no texture on glass|Swap its raised edge for an inner shadow and move it one pixel down|M|S|M|D
+Release|An abrupt release feels cheap|The last moment is remembered|Return with a short, damped spring|M|S|M|D
+Press speed|Slow reactions feel broken|Under a tenth of a second feels instant|React to the press within 120 milliseconds|H|S|H|D
+Hover|Hover effects moved buttons around|Moving targets are harder to hit|Change only the colour on hover|M|S|M|D
+Leaning button|The main button leans slightly toward the pointer|It invites without shouting|Limit it to one button and to mouse users|L|S|L|D
+Focus ring|Rounded buttons need a ring that follows their shape|A square ring looks wrong|Draw a 3px ring with a gap on every control|C|S|H|D
+Touch size|Small buttons were 32 to 38 pixels high|Fingers miss them|Raise every button to at least 44 pixels|C|S|H|D
+Whole area|Only the words of some list items were links|The empty part did nothing|Make the full row pressable|H|S|H|D
+Working state|A slow page gave no answer after a press|People doubt and press again|Show a turning ring in the button at once|H|M|H|D
+Double press|Two presses could start two downloads|It wastes data|Ignore presses while a button is working|H|S|M|D
+Return state|Going back could leave a button spinning|It would look stuck|Clear working states when a page is shown again|H|S|M|D
+Copy success|Copying a link gave a browser alert|Alerts interrupt|Change the icon to a tick and the label to "Copied"|M|S|M|D
+Copy failure|Copying can be blocked by the browser|Silence leaves the visitor guessing|Say that it failed and where to copy the address by hand|M|S|M|D
+Missing files|Buttons without a file looked clickable|Nothing happened on press|Turn them into plain labels that say the file is not available yet|C|S|H|D
+Download buttons|Downloads were hard to tell from other buttons|Audio and PDF are main reasons to visit|Give all downloads the main style and an icon|H|S|H|D
+Expanding buttons|Icon-only actions are unclear|People hesitate|Unfold the label on hover or focus|M|M|M|D
+Phone actions|There is no hover on phones|Labels would stay hidden|Show action labels openly on touch screens|H|S|H|D
+Language control|Two languages need an obvious switch|A hidden choice is not used|Use a two-part control with a sliding highlight|C|M|H|D
+Theme switch|An icon alone did not show its state|People could not tell on from off|Use a real switch with a sun and a moon|H|M|H|D
+Switch feel|The switch is touched often|Small pleasures add up|Squash the knob slightly as it lands|L|S|M|D
+Search button|The search field took permanent space|The header was crowded|Grow the field out of its icon|H|M|H|D
+Search submit|Pressing Enter gave no feedback|Results come from another page|Show the working ring while results load|M|S|M|D
+Slider buttons|Previous and next were large grey zones|They hid the picture|Use two round buttons with names|M|S|M|D
+Carousel dots|Dots on the Jalsa page were 26 pixels wide|They were nearly impossible to press|Widen each to 44 pixels|H|S|M|D
+Play button|Video play buttons varied|One sign should mean one thing|Use one large amber play button on every video|H|S|H|D
+Share choices|Sharing hid less common services behind a "more" button|Extra steps stop people|Show all eight choices in one menu|M|S|M|D
+Sort control|Book sorting reloaded the page|It lost the reader's place|Sort in place with a two-part control|M|M|M|D
+Text on one line|Wrapped button text looks untidy|Buttons become uneven|Keep labels on one line unless the button spans the column|M|S|M|D
+Icon position|Icons sat at different distances from labels|The eye notices uneven gaps|Use one gap for all buttons|M|S|M|D
+Undo|Removing a saved page was final|People press the wrong row|Offer "Undo" for six seconds|M|S|M|D
+Close button|Dialog close buttons were small|Leaving should be easy|Use a 46 pixel round close button|H|S|M|D
+Form buttons|The contact form is made with Google Forms|Its buttons cannot be styled from here|Consider a form inside WordPress so that states and errors match the site|M|L|M|O
+Vibration|Phones could give a tiny vibration on press|It is not supported on iPhones|Leave it out; visual feedback is enough|L|S|L|R
+Button words|Buttons should say what happens next|"Details" alone is vague when repeated|Ask editors to use wording such as "Read the full biography"|M|S|M|R
+# Motion graphics and microinteractions
+Purpose|Motion must explain something or be left out|Random movement tires people|Animate only answers to an action, one opening moment and picture settling|H|S|H|D
+Timing|Effects had unrelated speeds|The site felt uneven|Use three durations: press, quick and move|H|S|M|D
+Easing|Linear motion feels mechanical|Real objects slow down|Use one soft curve for moves and one spring for releases|M|S|M|D
+Reduced motion|Some visitors feel sick from movement|It is a health matter|Turn movement off when the phone asks for less|C|S|H|D
+Opening moment|The hero should arrive with composure|A first impression sets the tone|Raise its three parts by 16 pixels once, never hiding them|M|S|M|D
+Hidden until scrolled|Content that fades in on scroll can stay invisible|Fast scrollers see blanks|Never hide content while waiting for an animation|C|S|H|D
+Language highlight|The highlight should show the change|A sudden jump hides the relation|Slide it from one language to the other|M|S|M|D
+Menu highlight|Pointing along the menu needed a guide|Separate hover boxes flicker|Move one soft pill along the items|M|M|M|D
+Menu opening|Menus should feel connected to the finger|It teaches where they came from|Grow them from the exact point pressed|M|M|M|D
+Interrupted motion|Fast users press again mid-way|A queued animation blocks them|Let every opening reverse from where it is|H|M|H|D
+Burger icon|The menu icon should show it can close|Two unrelated icons confuse|Turn the three lines into a cross|M|S|M|D
+Phone menu opening|A menu that covers the page needs an origin|Sudden covers startle|Open it as a circle from the menu button|M|M|M|D
+Icon swaps|Changing icons at once looks like a glitch|People miss the change|Cross-fade with a slight turn|L|S|M|D
+Theme change|All colours changing at once is harsh|The eye needs a moment|Fade the page colours in a quarter of a second|M|S|M|D
+Sorting|Items jumped to new places when sorted|Readers lost track of a book|Glide each item to its new position|M|M|M|D
+Filtering|Removed items vanished abruptly|The list seemed to break|Let the remaining items glide together|M|M|M|D
+Counting|List totals changed without notice|The change carries information|Count quickly to the new total|L|S|L|D
+Dragging|A dragged row must follow the finger exactly|Delay feels heavy|Move the row directly and let its neighbours make room|M|M|M|D
+Dropping|A dropped row should settle|A snap feels rough|Ease it into place in a fifth of a second|L|S|L|D
+Loading shapes|Moving grey shapes show that something is coming|A blank box looks broken|Sweep a soft light across the shapes|M|S|M|D
+Content arrival|Loading shapes vanished abruptly|The switch looked like an error|Blur them away as the real content appears|M|S|M|D
+Messages|A message must be seen but not block|Pop-ups stop reading|Slide it up from the bottom edge|M|S|M|D
+Accordions|Sections opened instantly and pushed text away|Readers lost their place|Open them over a third of a second|M|S|M|D
+Dialogs|Dialogs appeared from nowhere|It feels like a new page|Grow them slightly from the centre over a dimmed page|M|S|M|D
+Book hover|Covers should react to the pointer|It shows that they can be opened|Lift the cover by six pixels|L|S|L|D
+Photograph hover|Zooming photographs strongly is a cliché|It also blurs faces|Limit the zoom to three percent|L|S|L|D
+Picture settling|Large photographs can enter calmly|It adds depth to the longest page|Settle them from a slight zoom while scrolling, on two pictures only|L|S|L|D
+Reading line|Long sermons give no sense of progress|Readers wonder how much is left|Draw a thin green line under the header|M|S|M|D
+Counter badge|The saved counter changed without a sign|The success of saving was unclear|Let the badge pop once when its number changes|L|S|L|D
+Constant movement|Endless loops pull the eye from text|Reading is the main task|Loop only while something is loading|H|S|H|D
+Smooth graphics|Animating size or position in the wrong way stutters|Old phones suffer most|Animate movement, scale and opacity in almost all cases|H|M|H|D
+Work on scroll|Scripts running on every scroll slow phones|Text judders|Let the browser drive scroll effects without scripts|H|S|H|D
+Label unfolding|Labels that unfold push their neighbours|Fast pointers make the row nervous|Unfold smoothly in under half a second and keep the row's height fixed|L|S|L|D
+Sound|Interface sounds would be out of place here|People open the site in mosques and offices|Use no sounds|M|S|M|D
+Celebration|Confetti and similar effects would be undignified|The setting is religious|Confirm success with a tick and nothing more|M|S|M|D
+Number of effects|Many small effects can add up to noise|Calm is part of the identity|Allow at most one moving thing at a time in the content|M|S|M|D
+Battery|Long animations drain batteries|Many listen to sermons on the move|End every animation within a second, loading aside|L|S|L|D
+Light in hero|The light follows the pointer exactly|It should not trail behind|Update it directly from the pointer position|L|S|L|D
+Search field|A field that opens slowly delays typing|Search is about speed|Place the cursor at once while the field is still opening|H|S|M|D
+Motion guide|New animations may be added later in other styles|The feeling would fragment|Reuse the named durations and curves in the stylesheet|L|S|L|R
+# Page transitions and scrolling experiences
+Page change|Moving between pages flashed white|It breaks concentration|Cross-fade pages where the browser supports it|M|S|M|D
+Picture handover|A pressed thumbnail vanished before the next page|The link between the two was lost|Carry the picture over to the page it opens|M|M|M|D
+Transition length|Slow page effects delay reading|Waiting for decoration annoys|Keep the page fade near a fifth of a second|H|S|M|D
+Unsupported browsers|Older browsers cannot animate page changes|They must still work normally|Fall back to a plain page change|H|S|M|D
+Scroll control|Sites that take over scrolling feel wrong|People know their own device|Leave scrolling to the browser everywhere|C|S|H|D
+Scroll position|Going back should return to the same place|Long lists make this vital|Use normal page loads so that the browser restores it|H|S|H|D
+Sticky offset|Jumping to a section hid its title|The reader saw the wrong line|Reserve the header's height above every target|M|S|M|D
+Links into closed tabs|A link could point to something inside a closed section|Nothing seemed to happen|Open the section and go there|M|S|M|D
+To-top movement|A long jump to the top can cause dizziness|Reduced motion must apply here too|Scroll smoothly only if movement is allowed|M|S|M|D
+Slide row|The slide row must scroll by finger naturally|Custom swipes feel heavy|Use the browser's own sideways scrolling with stops|H|S|H|D
+Slide edges|A cut slide looked like an error|Edges should hint at more|Fade the row toward its open end|M|S|M|D
+Sideways scroll|One wide element makes the whole phone page slide|It is the most common phone fault|Check every page for sideways movement on phones|C|M|H|D
+Wide tables|Tables wider than a phone broke the page|Dates and names were cut|Let the table scroll inside its own box|H|S|H|D
+Section spacing on scroll|Long pages had no visual pauses while scrolling|Readers could not feel where a topic ended|Leave clearly more space between topics than inside them|M|S|M|D
+List tools shift|The filter bar pushed the list down when it appeared|A press could hit the wrong item|Reserve its place from the first paint|M|S|M|D
+Header blur|Text passing under a see-through header is distracting|Letters mix with the menu|Blur and tint the header background|L|S|M|D
+Scroll to the open question|Opening a long answer can push the question off the screen|The reader forgets what was asked|Consider keeping the open question's title in view|L|M|M|R
+Anchor movement|Fast jumps lose the sense of direction|A short glide helps|Glide to sections when movement is allowed|L|S|L|D
+Infinite scroll|Endless lists hide the footer|People cannot reach contact details|Keep finite lists with archives|M|S|M|D
+Archive length|A year of sermons is a long page|Scrolling alone is slow|Add a filter at the top of long lists|H|M|H|D
+Scroll traps|Boxes that scroll inside a page catch the finger|The page seems stuck|Use inner scrolling only for archives and tables|M|S|M|D
+Inner list height|The press archive list was cut without a sign|Lower years were missed|Limit it to most of the screen height and allow scrolling|M|S|M|D
+Overscroll|The bookmarks list can scroll the page behind it|It is disorienting|Contain scrolling inside the panel|L|S|L|D
+Reading position|Returning to a long book page starts at the top|Readers lose their place|Consider remembering the position on saved pages|M|M|M|R
+Dialog scroll|The page moved behind an open dialog|People lost their place|Lock the page while a dialog is open|M|S|M|K
+Video start|Pressing play changed the page height|Text jumped under the finger|Put the player in exactly the same box|H|S|H|D
+Video placement|Scrolling past a playing video loses it|Listeners want to read along|Consider a small floating player for sermon pages|L|L|M|R
+Audio placement|Long audio stops being reachable after scrolling|Pausing needs a scroll back|Consider keeping a small pause control in view|L|M|M|R
+Scroll bar|Custom scroll bars are hard to grab|Some people rely on them|Leave the browser's own scroll bar|M|S|M|D
+Address bar on phones|The phone's address bar changes the screen height|Full-height boxes jump|Use units that follow the visible height|M|S|M|D
+Print jump|Printing a long page cuts lines in half|Printed pages look careless|Keep headings with their text and avoid lone lines|M|S|M|D
+Loading order|Text should come before decoration|Early text lets people start|Send text and styles first and pictures later|H|M|H|D
+Slow connections|On a slow line the change of page needs a sign|People press again|Show the working ring on the pressed button|M|S|M|D
+Prefetching|The next page could be loaded in advance|It feels instant but uses visitors' data|Do not prefetch, since many visitors pay for data|M|S|M|D
+Offline|A lost connection shows the browser's error page|Saved sermons would be useful offline|Consider offline reading for saved pages later|L|L|M|R
+Hash links in tabs|Topic tabs do not change the address|A topic cannot be shared|Consider adding the open tab to the address|L|S|L|R
+Back button and menus|Pressing back on a phone with the menu open leaves the page|People expect the menu to close|Consider closing the menu first|L|M|M|R
+Scroll and focus|Keyboard focus can hide under the fixed header|Users cannot see where they are|Give focus targets the same top space|M|S|M|D
+Content end|Pages ended without space before the footer|The last line felt cut|Add clear space before sharing and the footer|L|S|L|D
+Short pages|On short pages the footer floated in the middle|It looked unfinished|Give the content a minimum height|L|S|M|D
+# Cards, containers and content presentation
+Card design|Nearly everything was a dark card with a header bar|Boxes hid the content's own shape|Use a box only where content belongs together|C|M|H|D
+Card in card|Boxes sat inside boxes|Each border adds noise|Remove the inner box|H|S|H|D
+Sermon rows|Sermon lists need date, title and picture|Mixed order slows scanning|Set each as a row with the picture left, the date first and then the title|H|M|H|D
+Sermon excerpts|Every excerpt starts with the same long sentence|It hides the difference between sermons|Give a short translated sentence with the date in English|M|M|M|D
+Press rows|Press items showed tiny pictures|News lost its appeal|Use a wider picture and a larger title|M|S|M|D
+Book grid|Covers had different heights|Rows did not line up|Fix one cover shape for the grid|H|S|H|D
+Book titles|Titles were cut to one line|Similar volumes looked the same|Show the full title under the cover|H|S|M|D
+Video tiles|Video thumbnails varied in shape|The grid looked broken|Fix all to the widescreen shape|M|S|M|D
+Writer tiles|Portraits of authors were cut at the head|It is disrespectful|Crop from the top part of the portrait|H|S|M|D
+Programme list|Programme names had large decorative icons|The icons said nothing|List the names plainly in columns|M|S|M|D
+Year grid|Year links had arrow icons on each item|A hundred arrows add noise|Remove them and centre the year|M|S|M|D
+Download box|Downloads were spread along the page|People could not find the audio|Group them in one box beside the video|H|M|H|D
+Sermon facts|Date and place of a sermon were mixed with text|They are the first questions|Put both in a small box with icons|M|S|M|D
+Contact details|Three offices ran together|Callers could dial the wrong country|Give each office its own heading and lines|H|S|H|D
+Article lists|Titles in lists were separated only by space|Wrapped titles merged|Draw a thin line between items|M|S|M|D
+Quote boxes|A quotation and its explanation shared one style|The source was unclear|Keep the quotation in its own panel with its reference|H|M|H|D
+Tables|Tables had full grid lines|Lines competed with the data|Use only thin lines between rows|M|S|M|D
+Table of Khulafa|Names, portraits and years need clear columns|It is a key reference|Align names and years and keep the header row|M|S|M|D
+Accordion|Question lists had boxed headers|The question looked like a button bar|Use a plain row with an arrow at the end|M|S|M|D
+Tab panels|Tabs and content were visually separate|The relation was unclear|Place the list directly under the tabs|M|S|M|D
+Badges|Dates were shown in grey pills|Pills suggest categories|Show dates as quiet text|M|S|M|D
+Topic labels|Real categories looked like dates|The difference matters|Keep the pill only for categories|M|S|M|D
+Card padding|Inner spacing varied from box to box|Text edges did not match|Use one padding that grows with the screen|M|S|M|D
+Box shadows|Flat boxes had needless shadows|Shadow should mean "floating"|Remove shadows from boxes in the page|M|S|M|D
+Equal heights|Neighbouring boxes ended at different heights|It looks uneven when they are buttons|Let text boxes keep their natural height|L|S|L|D
+Empty boxes|Empty boxes from the old layout stayed visible|They look like missing content|Remove or hide boxes without content|H|S|M|D
+Filter bar|A leftover sort bar left an empty grey strip on "All books"|It looked like a fault|Hide the old bar when the new filter is active|H|S|M|D
+Notices|A notice must differ from content|Readers may skip it|Use one soft green strip with a single message|M|S|M|D
+Forms in frames|The contact form floats in a frame of fixed height|On phones it can scroll inside|Reserve its real height and show a loading shape|M|S|M|D
+Maps|Maps loaded at once and slowed the contact page|Few visitors use them|Load them only when they come near|M|S|M|D
+Lists of links|"What's new" mixes headings and links|Changes are hard to spot|Group by date with quiet headings|M|S|M|D
+Social posts|Embedded posts from social networks load slowly|They may be blocked|Show a loading shape and keep the original link|L|S|M|R
+Related items|Related links appear only on some pages|Good content stays unseen|Consider three related items chosen by category|M|M|M|R
+Card titles|Titles inside boxes were centred|Centred multi-line titles are slower to read|Align them left|M|S|M|D
+Buttons in cards|A button's place varied in each box|People had to search|Put it last, aligned with the text|M|S|M|D
+Picture captions|Captions looked like body text|The link to the picture was lost|Set captions smaller and close to the picture|M|S|M|D
+Book details|Title, author and links of a book were scattered|A reader decides from these|Place the cover left and the facts right|H|M|H|D
+Long titles|Very long press titles filled the screen|The text starts too late|Use a smaller title size on articles|M|S|M|D
+Jalsa page|The venue and dates were plain text|They are the key facts|Mark both with an icon and a line each|M|S|M|D
+Consistency|New content types may arrive without a style|They would look unstyled|Give unknown boxes a sound default|M|S|M|D

@@ -1,0 +1,205 @@
+# Desktop and large-screen experiences
+Content width|Content stretched or shrank without a plan on wide screens|Very wide rows are hard to follow|Hold the page at 1200 pixels in the centre|H|S|H|D
+Laptop header|Common 1366 pixel laptops had the least header room|Menu, name and search collided|Test and tune the header between 1181 and 1439 pixels separately|C|S|H|D
+Very wide screens|On monitors above 1920 pixels the page looks small in the middle|It feels unfinished|Consider a slightly larger base text size above 1900 pixels|L|S|L|R
+Two-column hero|Wide screens have room to show welcome and sermon together|Scrolling should not be needed to see both|Place them side by side from 861 pixels|H|M|H|D
+Video beside facts|On wide screens the sermon's facts sat far below its video|People watch and download in one visit|Put date, place and downloads in a column beside the video|H|S|H|D
+Mouse precision|Mouse users can aim at more detail than fingers|Extra help can appear on hover|Unfold icon labels on hover only where a mouse exists|M|S|M|D
+Hover-only content|Content that needs hovering is lost to keyboard users|They also use desktops|Show the same on focus as on hover|H|S|H|D
+Right side space|Centred articles leave empty sides on wide screens|It can look forgotten|Accept the space, since it protects reading comfort|L|S|L|D
+Grid of videos|Large screens showed only a few videos per row|Too much scrolling|Fill the row with tiles of at least 210 pixels|M|S|M|D
+Book shelf|Book covers were very large on desktops|Few titles were visible|Show five to six covers per row|M|S|M|D
+Menu row on desktops|Eight menu items and three controls share one row|A second row would look broken|Test the longest Bangla labels at every width from 1181 pixels|H|S|H|D
+Results panel|Search results used the narrow field width on desktops|Long titles were cut|Let the panel be as wide as the field and wrap titles|M|S|M|D
+Dropdown place|Menus near the right edge could leave the screen|Items were cut|Anchor menus to the side with room|M|S|M|D
+Mixed screens|A window may move from a sharp laptop screen to an ordinary monitor|Thin lines can vanish|Draw dividing lines at one full pixel|L|S|L|D
+Windows scroll bars|Permanent scroll bars take 17 pixels on Windows|Full-width boxes caused sideways scrolling|Size full-width boxes from the page, not the window|M|S|M|D
+Page zoom|Office users often zoom to 125 or 150 percent|The layout must not break|Let the layout change by available width, so zoom gives the tablet view|H|S|H|D
+Biography portrait|On wide screens a portrait stood alone above its text|Much of the first view was empty|Let the text start beside or directly below the portrait|L|S|M|K
+Footer on desktop|Footer groups had uneven widths|It looked unplanned|Use an even four-part grid|M|S|M|D
+Keyboard shortcut|Researchers search many times a day|Reaching for the mouse is slow|Consider the "/" key to open search|L|S|L|R
+Open in new tab|Script-driven links cannot be opened in a new tab|Researchers open many at once|Use real links for every destination|H|S|M|D
+Right click on covers|Whole-card links can block saving a picture|Users of large screens expect it|Keep pictures as ordinary images inside the link|L|S|L|D
+Text selection near videos|Selecting text can drag pictures by accident|It interrupts quoting|Keep selectable text outside the picture link in article pages|L|S|L|R
+Projector use|Sermons are shown on projectors in mosques|Controls distract the audience|The player's own full-screen button covers this need|M|S|M|K
+Television browsers|Some families open the site on a television|Remote controls move focus only|Visible focus and logical order help; test on one television|L|S|L|R
+Large pictures|Wide pictures became taller than the screen|The text around them was hidden|Limit picture width to the text column in articles|M|S|M|D
+Bookmarks on desktops|The saved list opened as a full page on some sites|Leaving the text breaks reading|Open it as a small panel over the page|M|S|M|D
+Two pages side by side|Translators compare Bangla and English pages|Different layouts make lines hard to match|Keep the same order of sections in both languages|M|S|H|D
+Tables on desktop|Tables stretched so far that rows were hard to follow|The eye jumps rows|Keep the table inside the page width with row lines|M|S|M|D
+Map size|Maps were small beside the addresses|Streets could not be read|Let the map fill its column beside the address|L|S|L|D
+Contact on desktop|The form filled the whole width|Fields became too long|Place the form beside the addresses|M|S|M|D
+Status bar addresses|Desktop users read a link's address before pressing|Hidden targets reduce trust|Use plain addresses that show the destination|L|S|L|D
+Window resizing|Resizing changed the menu highlight position|It pointed to the wrong item|Measure positions again when they are needed|L|S|L|D
+Side-by-side windows|Researchers place the site beside a word processor|Half a screen is about 700 pixels|Use the tablet layout at that width|M|S|M|D
+Pointer light|The hero light needs a pointer|On touch laptops it may jump|Start it only when a mouse moves|L|S|L|D
+Large press targets|Large targets look clumsy on desktops|Yet they help older users|Keep 44 pixels everywhere and vary only the visible size|M|S|M|D
+Language control place|Desktop users expect settings at the top right|Searching for them wastes time|Place language and theme there on every page|H|S|M|D
+Quran reader on desktops|The Quran reader keeps its own column width|It may not line up with the header|Align its outer edges with the rest of the site|M|S|M|D
+Large monitors in offices|A white page fills a very bright area on big screens|It is uncomfortable for hours of reading|Offer the dark theme one press away on every page|M|S|M|D
+Hover on lists|On long desktop lists the pointed row was unclear|The wrong title is pressed|Change the title's colour while pointing at it|M|S|M|D
+Desktop Safari|Mac users with Safari could not be tested here|Blur and page effects differ|Check header blur, menus and page fades in Safari on a Mac|H|S|M|O
+# Accessibility and inclusive design
+Page language|Every Bangla page declared itself as US English|Screen readers read Bangla with English rules|Declare Bangla or English correctly on every page|C|S|H|D
+Language of parts|Bangla text inside English pages had no mark|It would be mispronounced|Mark Bangla passages inside English pages as Bangla|H|M|H|D
+Main landmark|No page marked its main content|Blind visitors could not jump to it|Give each page one main area|C|S|H|D
+Heading order|Headings skipped levels|The outline made no sense|Step headings down by one level without changing their look|H|M|H|D
+Automated check|Hidden faults return with every change|People with disabilities meet them first|Run the axe check on 34 page types; the final run found no violations|C|M|H|D
+Real screen readers|Automated checks find only part of the problems|Real use matters|Test with TalkBack in Bangla and VoiceOver in English|H|M|H|O
+Focus order|Focus jumped between columns|Keyboard users got lost|Follow the reading order in the page source|H|S|H|D
+Visible focus|The default focus mark was faint|Keyboard users could not see it|Show a strong ring on every focusable element|C|S|H|D
+Keyboard use|Some controls worked only with a mouse|This excludes people|Make menus, tabs, sliders, sorting and saving work with keys|C|M|H|D
+Tab control|Tabs did not follow the usual key pattern|Screen reader users expect arrows|Use arrow keys and announce the selected tab|H|S|M|D
+Switch role|The theme control must say on or off|A picture of a moon does not|Give it the switch role with its state|H|S|M|D
+Menu state|Menus did not say if they were open|Blind users pressed twice|Announce expanded or collapsed|H|S|H|D
+Live counts|Filter results changed silently|Blind users did not know|Announce the number of results politely|M|S|M|D
+Messages spoken|Short messages vanish before they are noticed|They hold important news|Announce them through a status area|M|S|M|D
+Form label|The search field had only a grey hint|Hints vanish while typing|Give it a real label|H|S|H|D
+Frame names|Embedded forms, maps and players had no names|Screen readers said "frame"|Name each frame by its purpose|H|S|M|D
+Video names|Play buttons all said the same|The list was useless without sight|Include the video's title in the name|H|S|H|D
+Slider buttons names|Slider arrows repeated the slide's text|It was confusing|Name them "previous" and "next"|M|S|M|D
+Table headers|One table column header was empty|Cells had no meaning|Give the empty header a hidden name or a plain cell|M|S|M|D
+Text enlargement|Large text could overlap in fixed boxes|Weak sight is common in older visitors|Check seven page types at 200 percent; none lost text|C|M|H|D
+Colour blindness|Current items differed only in colour|Some visitors saw no difference|Add shape or weight as a second sign|H|S|H|D
+Touch and drag|Reordering saved pages by dragging needs steady hands|Some people cannot drag|Offer the arrow keys as a second way|H|S|M|D
+Flashing|Flashing content can trigger seizures|The risk is serious|Use nothing that flashes|C|S|H|D
+Captions|Sermon videos may lack Bangla captions|Deaf visitors depend on the summary|Ask the media team for captions; summaries help meanwhile|H|L|H|O
+Sermon text as an alternative|Audio alone excludes deaf visitors|Text gives equal access|Publish the summary with each audio file, as is done now|H|S|H|K
+Simple controls|Older visitors may fear pressing the wrong thing|Clear words give confidence|Use short, everyday Bangla labels|H|S|H|D
+Search results by keyboard|Results that need a mouse exclude keyboard users|Search is their fastest route|Let the arrow keys move through the results|H|S|H|D
+Time limits|Some notices vanish quickly|Slow readers miss them|Keep the undo message for six seconds and repeat nothing essential there|M|S|M|D
+Dialog focus|Focus could leave an open dialog|The user read hidden content|Keep focus inside until it is closed|H|S|H|D
+Hidden content|Closed menus could still be reached by Tab|Focus disappeared|Remove closed menus from the tab order|H|S|H|D
+Link purpose|Many links only say "Details"|Lists of links become meaningless|The nearby heading gives the context; use fuller wording in new posts|M|S|M|R
+New window notice|Links that open a new tab do not say so|It confuses blind visitors|Add a spoken "opens in a new tab" note|M|S|M|R
+PDF access|Scanned PDF books contain no real text|Screen readers find nothing|Provide searchable PDFs for the most-used books|H|L|H|R
+Forms by Google|The contact form's accessibility is in Google's hands|Problems cannot be fixed here|Offer phone and email beside it, as the page does|M|S|M|K
+Contrast in pictures|Text inside banners may have poor contrast|It cannot be changed by the visitor|Check contrast when making new banners|M|S|M|O
+Voice control|People who speak commands say the visible label|Different hidden names break this|Keep hidden names equal to visible labels|M|S|M|D
+Read-aloud quality|Many phones read Bangla text aloud|Broken paragraphs disturb it|Keep one paragraph per idea in new posts|L|S|L|R
+Accessibility statement|Visitors cannot tell whom to ask for help|Barriers stay unknown|Add a short page with a contact for problems|M|S|M|R
+Reduced data|Some browsers ask for less data|Costs matter|Nothing heavy starts alone, so no special mode is needed|L|S|L|K
+Older visitors|Real tests with older members would reveal more|Assumptions are often wrong|Watch three older visitors find and play last Friday's sermon|H|S|H|R
+# Loading speed and technical performance
+Largest picture|The homepage's main content took 2.7 seconds in the slow-phone test|People leave slow pages|Request the sermon still first; the same test now shows 1.4 seconds|C|M|H|D
+Number of elements|The book page holds about 3,500 page elements|Large pages strain old phones|Consider dividing the list by author if it doubles|M|M|M|R
+Framework styles|A full styling framework was loaded for a few parts|Unused code delays the page|Replace it with one 49 KB stylesheet|H|L|H|D
+Framework scripts|Menus and tabs needed a large script library|Phones spend time reading it|Rewrite the used parts in 24 KB of plain code|H|L|H|D
+Style file size|Styles hold up the first view until they arrive|Each extra kilobyte delays the text|Keep all styles in one file and review it before it passes 60 KB|M|S|M|D
+jQuery|Two jQuery files loaded where nothing used them|Work without benefit|Leave them out unless a plugin on the page needs them|M|S|M|D
+Reader app code|The Quran app's helper loaded on every page|Only one page needs it|Load it on that page only|M|S|M|D
+Pointer effects|Following the pointer can keep the processor busy|Batteries drain|Listen only inside the hero and only with a mouse|L|S|L|D
+Block styles|WordPress added styles that no page uses|Extra code in every page|Drop the unused ones|L|S|L|D
+Outside servers|Styles and scripts came from three outside servers|Each can fail or be slow|Serve everything from the site itself|H|S|H|D
+Font weight|Fonts could grow beyond 500 KB|Text would arrive late|Keep both scripts together under 200 KB|H|M|H|D
+Sorting speed|Sorting 319 books took half a second on a slow phone|The button felt stuck|Read each title once and move only what is visible; the same test now shows 0.15 seconds|H|M|H|D
+Video players|Each video page loaded a full player at once|It weighs more than the page|Load the player only after a press|C|S|H|D
+Theme change speed|Changing the theme repainted hundreds of hidden covers|The switch reacted late|Skip covers outside the screen; the test fell from 248 to 104 milliseconds|M|S|M|D
+Script timing|Scripts can block the first view|People see nothing|Run our script after the page has been read|H|S|H|D
+Response time|Slow answers to a press feel broken|The aim is under 200 milliseconds|Measure presses with a slowed processor before each release|H|M|H|D
+Server work|The page is rebuilt on each request|Busy hours could slow the server|Install or keep a page cache in WordPress|H|S|H|O
+Rebuild cost|Rebuilding needs processor time|Large pages cost more|Keep the work in one fast pass and measure on the real server|H|M|H|R
+Hosting limits|The server answered "Resource Limit" while pages were copied slowly|It has little spare capacity|Discuss a stronger plan before big events such as Jalsa|H|S|H|O
+Browser caching|Files must be fetched again if caching is short|Return visits stay slow|Set long caching for the plugin's files, which carry a version number|M|S|M|O
+Text compression|Uncompressed pages are several times larger|Mobile data is wasted|Check that the server compresses text files|H|S|H|R
+Delivery network|Visitors live in Bangladesh, India, Britain and beyond|Distance adds delay|Consider a delivery network with a point near Dhaka|M|M|M|R
+Picture weight|Uploaded photographs may be several megabytes|Editors rarely notice|Set WordPress to limit upload size to 2000 pixels|M|S|M|R
+Memory use|A page with hundreds of books uses much memory|Old phones reload the page|Let the browser skip drawing what is off the screen|M|S|M|D
+Search data|The English title list is 259 KB|Loading it on every page would waste data|Load it only when someone starts an English search|H|S|H|D
+Dictionary size|The English dictionary is about 1 MB on the server|Loading it for Bangla pages is waste|Read it only for English pages|M|S|M|D
+Map weight|Google's maps bring many extra files|They cost more than the whole contact page|Consider a simple picture of the map that opens the live one|M|M|M|R
+Lazy frames|Book previews loaded before the text|The title waited|Load them after the page|M|S|M|D
+Duplicate requests|The same still was requested in several sizes|Work was repeated|Request one size per still|L|S|L|D
+Old browsers|New features may be missing in older phones|The page must still work|Use new effects only as extras|H|M|H|D
+Errors in scripts|One error can stop all other features|A slider fault should not break search|Separate features so that they fail alone|H|S|H|D
+Real visitor data|Laboratory numbers do not show real visits|Phones and networks vary|Check the Core Web Vitals report a month after launch|M|S|M|R
+Speed budget|Sites grow heavier unnoticed|Gains are lost in a year|Agree a limit of about 1 MB for a first homepage visit|M|S|M|R
+Stored revisions|Old drafts and revisions pile up in WordPress|Backups and searches take longer|Ask the site's technician to clear them yearly|L|S|L|R
+Plugins|Each added plugin may load files on all pages|Speed falls step by step|Remove plugins that nobody uses|M|S|M|R
+Archive queries|Long archives need many posts at once|The server works hard|Cache the archive pages for longer|M|S|M|R
+PHP version|Newer PHP versions run WordPress faster|It costs nothing|Confirm the host runs PHP 8.1 or newer|M|S|M|R
+Preload discipline|Preloading too much delays important files|Everything becomes "first"|Preload two fonts and nothing else|M|S|M|D
+Audio loading|Audio players may fetch files before play|Data is spent without listening|Wait until play is pressed|M|S|M|R
+Test method|Tests during heavy computer load give false numbers|Wrong conclusions follow|Repeat timing tests alone and record the conditions|M|S|M|D
+# Search, discoverability and SEO
+Descriptions|All 2,478 pages shared one English description|Search results could not tell them apart|Write each description from the page's own first real sentence|C|M|H|D
+Description noise|Some descriptions began with button labels|They looked broken in results|Skip controls, dates and Arabic lines when choosing the sentence|H|S|H|D
+Main headings|About a third of the pages had no first-level heading|Search engines lacked the clearest signal|Give every page exactly one|C|S|H|D
+Address words|Addresses use Latin letters for Bangla titles|They stay readable when shared|Continue with short, meaningful Latin addresses for new posts|M|S|M|R
+Language pairs|Two versions can compete with each other|The wrong one may appear|Link each page to its other language in the page head|H|S|H|D
+Preferred address|Some old pages had no preferred address|Copies split their value|Name one preferred address on every page|H|S|M|D
+Site search|Results came as a plain list on another page|People had to leave their page|Show results while typing|H|M|H|D
+Search in English|Bangla-only search cannot find English words|English visitors found nothing|Search English titles on English pages|H|M|H|D
+Search failure|When search failed nothing was shown|People thought there were no results|Say that it failed and offer "Try again"|H|S|H|D
+No results|An empty result is a dead end|The visitor leaves|Say so in words and keep the field ready|M|S|M|D
+Full search|The quick list shows only a few results|Researchers want all|Link to the full results page|M|S|M|D
+Spelling variants|আহমদীয়া and আহ্‌মদীয়া are both used|A search finds only one|Suggest a search tool that treats both alike|H|M|H|R
+Search inside books|Books are PDFs outside the search|A quotation cannot be found|Suggest searchable text for major books|M|L|H|R
+Popular searches|Nobody knows what people fail to find|Content gaps stay hidden|Review search terms once a quarter|M|S|M|R
+Structured breadcrumbs|Search results can show the page's path|It helps people choose|Provide the path as structured data|M|S|M|D
+Structured site data|Search engines guessed the site's name|It may be shown wrongly|State name, language and search address in structured data|M|S|M|D
+Sermon data|Sermons have speakers, dates and videos|Rich results need these facts|Consider video data once the team confirms dates and lengths|M|M|M|R
+Share titles|Shared links had a picture but no proper title data|Previews varied|Provide title, description, address and picture|H|S|H|D
+Share description|Previews showed the same text for each page|People did not know what they opened|Use the page's own first sentence|M|S|M|D
+Sitemap|The sitemap lists only the Bangla pages|English pages are found through links and language pairs|Consider adding English addresses to the sitemap|M|M|M|R
+Robots|Robots rules must not hide pages|One wrong line removes a site from search|Leave the existing rules unchanged|H|S|M|D
+Feeds|News readers use the feed|A redesign can break it|Serve feeds untouched|M|S|M|D
+Error status|A missing page must answer "not found"|Otherwise empty pages are indexed|Keep the correct status in both languages|H|S|M|D
+Address slash|One page could open under two addresses|Signals split|Redirect English addresses to the form with a final slash|M|S|M|D
+Page titles|Browser titles had to stay meaningful|They appear in results and tabs|Keep the original title and add an English one|H|S|H|D
+Title length|Some press titles exceed what results show|The end is cut|Put the key words first in new titles|L|S|M|R
+Machine translation|Automatic English could be judged low quality|It may also change meaning|Use reviewed translation only|H|S|H|D
+Partly English pages|Some /en/ pages still carry long Bangla text|Search engines may treat them as Bangla|Consider hiding those pages from search until they are translated|M|S|M|R
+Internal links|Articles rarely link to each other|Related pages stay unseen|Add two or three links in new articles|M|S|M|R
+Picture search|Covers and photographs can bring visitors|They need words|Name and describe new pictures properly|M|S|M|R
+Video links|Sermon pages and YouTube videos are not always linked both ways|Visitors from YouTube miss the texts|Add the page's address to each video description|M|S|M|R
+Search console|Problems after launch are visible there first|Early action avoids loss|Submit the site and watch it weekly for a month|H|S|H|O
+Business profile|People search for a mosque or centre by place|Address data helps|Keep the map profiles of the centres current|L|S|M|R
+Page dates|Search shows dates it finds|Wrong dates mislead|Keep the sermon date visible near the title|M|S|M|D
+Search result dates|Several sermons have similar titles|People choose by date|Show the title as written and the date where the list has one|M|M|M|R
+Duplicate topics|Several pages answer one question|They compete|Name one main page per topic and link to it|M|M|M|R
+Hashtags of the web|Keyword lists in the page text look like spam|They harm trust|Add none|M|S|M|D
+Reader questions|People search in questions|Direct answers win|Use the question itself as title for new answers|M|S|M|R
+AI answers|Answer services quote clear pages|The community should be quoted correctly|Keep authorship, date and source visible on doctrinal pages|M|S|M|R
+Sharing in chats|Most sharing happens in private chats|The preview decides the click|Check previews in WhatsApp and Messenger after launch|M|S|M|R
+# Reliability, consistency and final quality assurance
+Content comparison|Nobody can compare 2,478 pages by eye|Lost text would go unnoticed|Compare words, links and files automatically in both languages|C|M|H|D
+Every page opened|Checking samples misses rare layouts|Faults hide in old pages|Open every page in a real browser on phone and laptop|C|M|H|D
+Safe removal|A redesign must be easy to undo|Fear of breaking things delays launch|Turning off the plugin restores the old site at once|C|S|H|D
+Database|Changing stored content is risky|Mistakes are hard to undo|Store nothing in and change nothing of the database|C|S|H|D
+Administration|Editors must keep their usual screens|New tools need training|Leave the WordPress administration untouched|H|S|H|D
+Backup|Every launch needs a way back|Hosting errors happen|Make a full backup before installing|C|S|H|O
+Trial site|The live server differs from the test server|Surprises are better in private|Install on a copy of the site first|C|S|H|O
+Broken text|Damaged characters can stop a page from being built|One bad letter should not matter|Clean invalid characters before processing|H|S|H|D
+Contact form test|The form sits in a Google frame that was not submitted here|A real message must arrive|Send one test message after launch|H|S|H|O
+Downloads|Files live on several servers|A dead file is a dead button|Links are unchanged; check the most-used files each quarter|M|M|M|R
+Link check|Outside links die over time|Visitors lose trust|Run a link checker twice a year|M|S|M|R
+Script errors|Hidden errors break features later|Visitors never report them|Fail the test when any error appears|H|S|H|D
+Without scripts|Some networks block scripts|Text must still be there|Keep all text and links in the page itself|H|S|H|D
+Blocked storage|Private windows can block saved settings|The page must not stop|Continue without saving|M|S|M|D
+Slow pictures|Pictures can fail on weak networks|Loading shapes could stay for ever|End the loading state on failure too|M|S|M|D
+Video failure|YouTube may be blocked or a video private|The page looks broken|Keep the summary, audio and text beside it|M|S|M|K
+Theme updates|An update of the current theme may change its structure|Pages could fall back to the old look|Check three pages after each theme update|H|S|M|R
+WordPress updates|Updates can change how pages are built|Conflicts appear suddenly|Update on the trial copy first|H|S|H|R
+Very long pages|The longest pages are hundreds of times larger than the shortest|A limit could cut them silently|Test the largest pages for complete text|H|S|H|D
+Automatic test|Future changes may break the rules silently|Tests catch them early|Keep a small test with the plugin|H|S|M|D
+Version number|Browsers may keep old files after an update|Visitors see a broken mixture|Add the version to each file's address|H|S|M|D
+Two languages, one source|Separate copies drift apart|One language becomes outdated|Build both from the same page|C|M|H|D
+Two themes, one design|Dark mode is often forgotten in new work|Unreadable text follows|Check every new element in both themes|H|S|H|R
+Consistent names|One thing had several names in menus and pages|Visitors doubt they are in the right place|Suggest one list of official section names|M|S|M|R
+Press archive|Press releases follow a naming pattern|Automatic lists depend on it|Keep the pattern for new posts|M|S|M|R
+Sermon posts|A new sermon must appear everywhere by itself|Friday evenings are busy|Publish as now; the homepage and archive follow|H|S|H|D
+Editor guide|New editors need instructions|Mistakes repeat|Write one page: titles, dates, pictures, English|M|S|M|R
+Security of links|Links in new tabs can control the old page|It is a known trick|Block it on all links the design adds|M|S|M|D
+Plugin security|Code running on each page must be careful|A fault affects every visitor|Escape all inserted text and accept no visitor input|C|M|H|D
+Search input|Typed text could be inserted as code|Attackers try this|Insert search words as plain text only|C|S|H|D
+Privacy|Saved pages could reveal reading habits|Religion is sensitive|Keep them on the visitor's own device only|H|S|H|D
+Outside tracking|Social scripts can record visitors|It is unwanted on a religious site|Load no social scripts of our own|H|S|H|D
+Consent|New analytics may need consent in some countries|Rules differ|Choose privacy-friendly statistics|M|S|M|R
+Monitoring|Nobody notices a night-time outage|Visitors abroad do|Use a free uptime alert|M|S|M|R
+Large events|Jalsa brings sudden crowds|The server may stop|Test the cache before the event|H|S|H|R
+Font rights|The Quran and Urdu fonts have their own licences|Copying them could be a breach|Load them from the site's theme and never copy them|H|S|M|D
+Clock and time zone|Sermon dates must not shift for visitors abroad|A Friday could become a Thursday|Use the date printed in the post, never the visitor's clock|M|S|M|D
+Final look|Automatic tests cannot judge beauty|The eye finds uneven details|Look at each page type in both languages before release|H|M|H|D
+Feedback after launch|The first week shows what tests missed|Quick fixes build trust|Collect reports in one place for two weeks|H|S|H|R
+Ownership of the code|The code sits in a repository meant for another project|It may be lost or mixed up|Move it to its own private repository|M|S|M|O

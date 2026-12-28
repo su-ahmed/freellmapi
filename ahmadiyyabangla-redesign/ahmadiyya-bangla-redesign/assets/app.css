@@ -150,6 +150,7 @@ html:not(.js) .seg a[aria-current]{background:var(--amber);color:var(--amber-ink
 .saved .empty{margin:0;color:var(--ink-2);font-size:1rem}
 .saved ol{max-height:52dvh;overflow:auto;margin-inline:-8px}
 .saved li{display:flex;align-items:center;gap:4px;border-radius:14px;background:var(--pop);touch-action:pan-y}
+.pop{overscroll-behavior:contain}
 .saved li a{flex:1;min-width:0;padding:.5em .2em;color:var(--ink);font-size:1rem;line-height:1.5}
 .saved li button{width:44px;height:44px;display:grid;place-items:center;border-radius:10px;color:var(--ink-2);flex:none}
 .saved li button:hover{background:var(--raise);color:var(--ink)}.saved .grab{cursor:grab;touch-action:none}
@@ -330,7 +331,7 @@ p:empty{display:none}
 .t-allprograms .tiles{row-gap:0}.t-allprograms .tiles .card{height:100%;border-bottom:1px solid var(--line)}.t-allprograms .tiles a{display:block;padding:1em 0;font-size:1.125rem}.t-allprograms .tiles :is(br,.ic){display:none}
 /* covers */
 .covers{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:36px clamp(18px,2.6vw,34px)}.row.covers>*{grid-column:auto!important}
-.covers .card{margin:0}.covers .row{display:block}.covers a{color:var(--ink);font-weight:600;line-height:1.5}
+.covers .card{margin:0;content-visibility:auto;contain-intrinsic-size:auto 340px;overflow-clip-margin:30px}.covers .row{display:block}.covers a{color:var(--ink);font-weight:600;line-height:1.5}
 .covers img{width:100%;aspect-ratio:9/14;object-fit:cover;border-radius:4px 9px 9px 4px;box-shadow:var(--shadow);margin-bottom:14px;background:var(--raise);transition:translate .5s var(--ease),opacity .45s,filter .45s}.covers .card:hover img{translate:0 -5px}
 .t-books .wp-post-image{width:100%;max-width:280px;border-radius:5px 11px 11px 5px;box-shadow:var(--shadow)}
 .years{gap:10px}.years p{margin:0}.years a{display:flex;justify-content:center;align-items:center;gap:.45em;height:48px;border-radius:var(--r-m);background:var(--raise);color:var(--ink);font-weight:600}.years a:hover{background:var(--green-soft);text-decoration:none}.years .ic{display:none}
@@ -441,3 +442,8 @@ p:empty{display:none}
   body:has(.is-long) .top::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:3px;background:var(--green);transform-origin:0 50%;scale:0 1;animation:read linear both!important;animation-timeline:scroll(root)!important}
   @keyframes read{to{scale:1 1}}
 }
+@media(max-width:389px){.btn{white-space:normal;max-width:100%;text-align:center}
+  .bar .wrap{grid-template:"b" "m" "p"/minmax(0,1fr)}.motto{max-width:none;text-align:center}.prefs{justify-self:center}
+  .brand strong,.en .brand strong{font-size:1rem;line-height:1.3;white-space:normal}}
+@media(min-width:1181px) and (max-width:1259px){.en #nav li>:is(a,button){padding:0 5px;min-width:36px}.en .brand strong{font-size:1.1875rem}}
+@media(min-width:1181px){.en .brand small{display:none}}

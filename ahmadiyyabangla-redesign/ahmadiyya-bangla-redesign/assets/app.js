@@ -96,8 +96,8 @@
   const glide = (els, change) => {
     const was = new Map(els().map(e => [e, e.getBoundingClientRect()])); change();
     if (calm.matches) return;
-    els().slice(0, 80).forEach(e => {
-      const a = was.get(e), b = e.getBoundingClientRect();
+    const seen = r => r && r.bottom > -200 && r.top < innerHeight + 200; // only what can be seen moves
+    els().map(e => [e, was.get(e), e.getBoundingClientRect()]).filter(([, a, b]) => seen(a) || seen(b)).forEach(([e, a, b]) => {
       if (!a) return e.animate([{ opacity: 0, transform: 'scale(.92)' }, {}], { duration: 260, easing: 'ease-out' });
       const x = a.left - b.left, y = Math.max(-900, Math.min(900, a.top - b.top));
       if (x || y) e.animate([{ transform: `translate(${x}px,${y}px)` }, {}], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' });
@@ -127,6 +127,7 @@
       const a = $('a', li); a.textContent = s.t; a.href = location.protocol === 'file:' ? s.u : (en ? '/en' : '') + s.u; return li;
     }));
     let e = $('.empty', panel); if (!saved.length && !e) { e = document.createElement('p'); e.className = 'empty'; e.textContent = panel.dataset.empty; panel.append(e) } else if (saved.length && e) e.remove();
+    if (badge.dataset.n && +badge.dataset.n !== saved.length && !calm.matches) badge.animate([{ scale: 1 }, { scale: 1.3 }, { scale: 1 }], 220);
     badge.hidden = !saved.length; count(badge, saved.length, num);
     if (saveBtn) saveBtn.setAttribute('aria-pressed', saved.some(s => s.u === here));
   };
@@ -275,7 +276,7 @@
     count(out, kids.length, fmt);
     btns.forEach(b => b.onclick = () => {
       const i = +b.dataset.d; if (i === dir) return; set(i);
-      const l = books ? [...kids].sort((a, c) => name.compare(key(a), key(c)) * (i ? -1 : 1)) : i ? [...kids].reverse() : kids;
+      const l = books ? kids.map(k => [key(k), k]).sort((a, c) => name.compare(a[0], c[0]) * (i ? -1 : 1)).map(k => k[1]) : i ? [...kids].reverse() : kids;
       glide(all, () => box.append(...l));
     });
     $('input', kit).addEventListener('input', e => {

@@ -25,4 +25,15 @@ check(strpos($bn, 'এই বাক্যটি থাকবে') !== false && s
 check(strpos($en, '<h1>Islam</h1>') !== false && strpos($en, 'href="https://example.org/en/khilafat/"') !== false, 'English title and links');
 // A sermon that is newer than the title list.
 check(strpos($en, 'Friday Sermon, 5 January 2035') !== false, 'dated sermon');
+// Faults of the old pages that abr_repair() mends.
+$fix = abr_repair('<h2>ক</h2><h5>খ</h5><img src="/a-banner.jpg"><a href="/x/"><img src="/x.jpg" alt="একটি বইয়ের নাম"></a><a href="/x/">একটি বইয়ের নাম</a><iframe src="https://www.google.com/maps/embed"></iframe>', 'পাতার নাম');
+check(strpos($fix, '<h3 class="h5">খ</h3>') !== false, 'headings step down by one');
+check(strpos($fix, 'alt="পাতার নাম"') !== false && strpos($fix, 'title="') !== false, 'banner and frame named');
+check(strpos($fix, 'tabindex="-1" aria-hidden="true"><img src="/x.jpg" alt=""') !== false, 'picture beside its title is not a second stop');
+// The page head: description from the first real sentence, facts for search engines, reading time for long texts.
+$line = 'এটি একটি যথেষ্ট দীর্ঘ বাক্য যা এই পাতার বিষয়বস্তু সম্পর্কে পাঠককে একটি পরিষ্কার ধারণা দেয়।';
+$long = abr_render(str_replace('class="page"', 'class="single single-post"', str_replace('<p>এই', "<p>$line</p><p>" . str_repeat('শব্দ ', 1800) . '</p><p>এই', $old)), $o + ['lang' => 'bn', 'post' => 1]);
+check(strpos($long, '<meta name="description" content="' . abr_text($line)) !== false, 'description is the first sentence');
+check(preg_match('~<script type="application/ld\+json">(.*?)</script>~s', $long, $m) && isset(json_decode($m[1], true)['@graph'][0]['@type']), 'facts for search engines are valid');
+check(strpos($long, 'পড়তে লাগবে ১০ মিনিট') !== false || strpos($long, 'পড়তে লাগবে ১১ মিনিট') !== false, 'reading time');
 echo "ok\n";

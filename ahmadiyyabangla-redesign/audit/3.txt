@@ -1,0 +1,205 @@
+# Religious and educational content presentation
+Sermon summary lines|English lists need a short line under each sermon|A new summary could misstate the Khalifa|State only the speaker, the date and the place, nothing about the content|C|S|H|D
+Quran verses|Arabic verses need the correct script style|Readers know the site's Quran face|Use the site's own licensed Quran font from its theme folder|C|S|H|D
+Verse size|Arabic marks are fine and need a larger size|Small marks are misread|Set verses at 30px on large screens and 26px on phones|C|S|H|D
+Verse line space|Arabic marks collide on tight lines|Marks change the reading|Give verses double line space|C|S|H|D
+Verse direction|Arabic runs from right to left|Wrong direction scrambles punctuation|Mark verses and set their direction|C|S|H|D
+Verse and meaning|Translation followed the verse without a visual link|Readers must connect the two|Keep both inside one panel, the verse first|H|S|H|D
+Verse references|Surah names and numbers were lost at the end of a line|People check references|Place the reference on its own line at the end|H|S|M|D
+Hadith|Hadith and Quran shared one style|Their status is different|Show Hadith on the page surface and Quran in the dark panel|H|S|H|D
+Hadith source|Sources of Hadith appear as plain text|The source gives a Hadith its standing|Keep each source visible directly after the text|H|S|H|D
+Urdu text|Urdu needs its own flowing script|Quran type is wrong for Urdu poetry|Use the site's Urdu face for Urdu passages|H|S|H|D
+Transliterated verse|Urdu lines are followed by Bangla transliteration|They can be mistaken for translation|Leave the order as written and suggest small labels to the editors|L|S|M|R
+Prayers|Prayers list many verses, meanings and sources|People recite from this page|Keep verse, meaning and source in a steady order with space between prayers|H|S|H|D
+Prayer audio|Recitations were hard to find among text|Learners follow by ear|Place each player directly under its prayer|H|S|H|D
+Biographies|Lives of the Khulafa are long and rich|Readers come for dates and events|Give biographies a calm single column|M|S|M|D
+Table of the Khulafa|The table is the quickest overview of Khilafat|A long page hides it|Keep it as a real table with names linked to biographies|M|S|M|D
+Honorifics in titles|Automatic shortening could cut an honorific|It would be disrespectful|Never cut titles; wrap them|H|S|M|D
+Calligraphy pictures|Calligraphy of the early Khulafa is used in place of portraits|This is correct practice|Keep these pictures exactly as they are|C|S|H|D
+Portrait edits|Cropping or colouring portraits can offend|Leaders' portraits are treated with care|Use original portraits without effects|C|S|H|D
+Generated pictures|Invented pictures of leaders or events would mislead|Trust would be lost|Use none anywhere|C|S|H|D
+Translation of verses|English verses were written for this version|A verse translation needs an approved source|Replace them with the wording of an approved English Quran before launch|C|M|H|O
+A date to check|The Hazrat Ali page dates the Battle of Siffin to ৫৬৭|The battle took place in 657|Ask the editors to correct the Bangla page|H|S|M|O
+Sermon summaries|Summaries carry a note that the team is responsible for errors|It protects the Khalifa's words|Keep this note directly above the summary|H|S|H|D
+Sermon versions|Audio, summary and full text appear at different times|Visitors return to look|Show clearly which versions are still missing|H|S|H|D
+Beliefs page|Basic beliefs are spread over several pages|New readers want one answer|Suggest a short approved page of common first questions|M|M|H|R
+Allegations|Answers to objections are grouped by topic|People search by the objection|Add a filter over all 160 questions|H|M|H|D
+Children|Teaching material for children is mixed with adult texts|Parents cannot find it|Suggest a label for children's books and programmes|M|S|M|R
+Glossary|Words such as Mujaddid and Khatam need explaining|Unknown words stop readers|Suggest an approved glossary linked from key pages|M|M|M|R
+Pledge conditions|The ten conditions should be easy to quote|People refer to them by number|Keep them numbered and in full|M|S|M|K
+Books by writer|Books are grouped by author|This follows the community's own order|Keep the grouping with portraits|M|S|M|D
+Quran app|The Quran reader is a separate application|Changing it could damage scripture display|Leave its text and logic untouched|C|S|H|D
+Quran app language|The Quran reader stays in Bangla on English pages|English readers are limited|Link to an approved English Quran from that page|M|S|M|R
+Right-to-left search|Arabic words cannot be searched on the site|Students search by a phrase of a verse|Suggest search by surah and verse number|L|L|M|R
+Copying verses|Copied Arabic may lose its marks in other programs|People share verses|Keep verses as real text, never as pictures|H|S|M|D
+Scripture near controls|Buttons beside verses are distracting|Reverence needs quiet|Keep all controls outside the verse panel|M|S|M|D
+Dates in two calendars|Islamic and common years appear together|Readers may mix them|Keep both as written and in the same order|M|S|M|D
+Sensitive topics|Some articles discuss opposition and violence|Pictures could shock when shared|Suggest a neutral share picture for such articles|M|S|M|R
+Sources|Articles cite books that exist on the site|Readers cannot jump to them|Suggest links from citations to the book pages|M|M|M|R
+Corrections|Readers may notice errors|There is no visible way to report them|Suggest a "report an error" link on articles|M|S|M|R
+Sermon archive|Sermons are listed by Khalifa and year|This matches how people remember them|Keep this order|H|S|M|D
+Page purpose|Main topic pages open with a verse|It frames the subject|Keep the verse first on every topic page|H|S|H|D
+# Articles, publications and long-form reading
+Reading column|Text ran across the whole page width|Long lines lose the reader|Centre long articles in one column|C|S|H|D
+Reading time|Readers cannot judge an article's length|They postpone it|Show minutes for texts above 700 words|M|S|M|D
+Reading speed|An English reading speed would mislead for Bangla|Bangla is read more slowly by many|Estimate at 180 words a minute|L|S|L|D
+Title size|Article titles were as large as topic titles|Long titles pushed the text down|Use one step smaller for articles|M|S|M|D
+Author line|The speaker's name was styled like a paragraph|Attribution was easy to miss|Keep it at the start, in quieter text|M|S|M|D
+Sub-headings|Sub-headings sat evenly between paragraphs|It was unclear which text they led|Put more space above than below|H|S|M|D
+Paragraph space|Paragraphs were separated by empty lines typed by hand|Gaps varied|Use one paragraph gap and hide empty paragraphs|M|S|M|D
+Quotations|Quotations looked like the author's words|The voice was unclear|Indent them and set them slightly heavier|H|S|M|D
+Lists|Lists had no inner space|Points ran together|Give lists clear indents and markers|M|S|M|D
+Sidebar|Side boxes ran beside long text|They pulled the eye away|Keep side boxes only next to the video at the top|H|M|M|D
+Sharing|Sharing sat only at one end of the page|Readers share at different moments|Offer it under the title and again at the end|M|S|M|D
+Saving|Long texts need more than one visit|Bookmarks in browsers get lost|Offer a save button on every article|M|S|M|D
+Print address|Printed pages did not show their source|Readers could not return|Print the web address under the title|M|S|M|D
+Print margins|Printed text touched the paper's edge|Printers cut it|Set margins of 16 to 18 millimetres|M|S|M|D
+Print videos|Videos and players printed as grey boxes|Paper was wasted|Leave them out in print|L|S|L|D
+Book downloads|Book files were linked with several unclear buttons|Readers want one file|Give the file the main button and Google links the quiet style|H|S|H|D
+Book preview|The embedded book reader appeared empty while loading|It looked broken|Show a page-shaped loading picture|M|S|M|D
+Preview failure|When a preview fails nothing explains it|Readers give up|Say in words to use the download button|M|S|M|D
+Reading in the frame|A fixed-height book frame wasted large screens|Pages were small|Let it use most of the screen height|M|S|M|D
+Book lists|319 books on one page need more than scrolling|Finding a title was slow|Filter by typing any part of the title|H|M|H|D
+Book order|Books can be ordered both ways|This was a useful feature|Keep it as an instant switch|M|S|M|D
+Magazine pages|Some periodicals send readers to another site|They leave without warning|Suggest a short line naming the destination|L|S|M|O
+Footnotes|References in brackets interrupt sentences|Heavy citation slows reading|Leave the text as written; suggest footnotes for new articles|L|M|M|R
+Contents list|Very long articles have no list of parts|Readers cannot jump|Suggest an automatic list for articles with five or more headings|M|M|M|R
+Text size control|Some readers need larger text|Phones and browsers already offer it|Support 200% text without breaking instead of adding a control|H|S|H|D
+Reading at night|Long evening reading strains the eyes|Many read before sleep|Offer the dark theme with softened white text|H|S|H|D
+Article date|Some articles have no date|Readers cannot judge age|Ask editors to show the original publication date|M|S|M|R
+Translator credit|Translated speeches should name the translator|It is fair and builds trust|Suggest a fixed line for the translator|M|S|M|R
+Series|Parts of a series are separate pages|Readers miss the next part|Suggest links between parts|M|S|M|R
+Press date line|The date of a press release sat beside the letterhead|It was easy to overlook|Move it under the title|M|S|M|D
+Press language|English press releases have their own versions elsewhere|Readers may want the original|Suggest a link to the original on the press office's site|M|S|M|R
+Opening quotation|Press releases open with a strong quotation|It gives the core of the news|Let it stand out through indent and weight|M|S|M|D
+Selecting text|Some designs block copying|Students need quotations|Never block selection|M|S|M|D
+Reader modes|Phones can show a clean reading view|It needs clear structure|Use proper article, title and paragraph markup|M|S|M|K
+E-reader files|Books exist as PDF, which is hard on phones|Small screens need flowing text|Suggest EPUB versions of the most-read books|M|L|H|R
+Text in pictures|Some Jalsa guidance exists only as a picture|It cannot be enlarged, searched or read aloud|Ask for the text of these pictures|H|S|H|O
+Double titles|Some posts repeat their title as the first line|Readers see the same words twice|Ask editors to leave the title out of the text|L|S|L|R
+Orphan lines|Single lines at the top of a printed page look lost|Reading flow breaks|Keep at least three lines together|L|S|L|D
+Quoting an article|Students need to cite a page correctly|They copy only the address|Consider a small "cite this page" line with title, date and address|L|M|M|R
+Reading comfort|Comfort cannot be judged by measurements alone|Older readers know best|Ask five regular readers to read one sermon and report|H|S|H|R
+# Images, photography and visual assets
+Book covers|"All books" loaded 11.6 MB of covers at once|It cost visitors money and time|Load covers as they come near; the page now starts at about 1 MB|C|S|H|D
+Cover source sizes|Some covers are offered far larger than shown|Phones fetch needless detail|Tell the browser the true display size|H|S|M|D
+Modern formats|Pictures are stored as JPEG and PNG|WebP files are often much smaller|Convert the media library with a trusted WordPress tool|H|M|H|O
+Banner files|Several slider pictures are large PNG files|Photographs do not suit PNG|Save new banners as JPEG or WebP|M|S|M|O
+Alternative text|27 pictures had no description field at all|Screen readers read out file names|Describe section banners by their title and mark decoration as such|C|S|H|D
+Repeated descriptions|475 thumbnails repeated the title beside them|Screen readers said everything twice|Leave the description empty where the title is adjacent|H|S|H|D
+Lone photographs|A few content photographs still have no description|Only someone who knows the people can write it|Ask editors to describe photographs on press and Jalsa pages|H|S|M|O
+Picture links|A picture and its title were two links to one place|Keyboard users pressed Tab twice|Make them one stop|M|S|M|D
+Portrait sizes|Portraits of the Khulafa differ in size from page to page|One could seem more important than another|Show them all at one size in lists|M|S|M|D
+Slide shape|Slides vary slightly in size|The row looked uneven|Fix one shape and fill it|M|S|M|D
+Thumbnail shape|Sermon stills have black bars above and below|They look like mistakes|Crop to widescreen|M|S|M|D
+Missing stills|About 30 older videos have no picture on YouTube any more|A broken sign appears|Hide the broken picture and keep the play button|M|S|M|D
+Old video pictures|Those older videos deserve a real picture|A plain box does not invite|Upload a still for each to the media library|L|M|M|O
+Portrait focus|Automatic crops can cut off heads and turbans|It is disrespectful|Aim portrait crops at the upper part|H|S|M|D
+Group photographs|Wide group pictures lose people at the sides on phones|Faces disappear|Keep their full width inside articles|M|S|M|D
+Historic photographs|Old photographs have scratches and grain|They are evidence of history|Do not retouch or sharpen them|H|S|M|D
+Watermarks|The MTA mark appears on stills|It shows the source|Keep it visible|M|S|M|D
+Slide pictures|Slides carried a dark band over their lower edge|It covered the artwork|Show the artwork complete, with no layer above it|M|S|M|D
+Emblem on dark|A black emblem disappears on dark surfaces|The brand was lost at night|Give it a light ring|M|S|M|D
+Picture corners|Photographs had different corners|The set looked mixed|Use two corner sizes: large and small pictures|L|S|L|D
+Zoomed stills|Low-resolution stills are stretched on large screens|They look soft|Avoid full-width use of 480 pixel stills outside the player|M|S|M|D
+Loading look|Pictures appeared line by line|It looked slow|Show a soft placeholder and fade in|L|S|M|D
+First pictures|Lazy loading the first picture delays it|The page feels slower|Load the first pictures at once|H|S|H|D
+Hidden pictures|Pictures in closed tabs loaded anyway|Data was wasted|Let the browser skip them until opened|M|S|M|D
+Social picture|Shared links used random pictures|Previews were confusing|Choose the video still, the cover or the first photograph|M|S|M|D
+Social picture size|Small share pictures appear as tiny squares|Large cards get more attention|Provide 1200 by 630 pixel pictures for main pages|M|M|M|R
+Picture names|File names such as DSCF5749 say nothing|Search engines read names|Name new files by event and date|L|S|M|R
+Rights|Photographs should name their owner|Fair use depends on it|Suggest a credit line on press photographs|M|S|M|R
+Duplicate files|The same event may be uploaded several times|Storage and backups grow|Review the media library once a year|L|M|L|R
+Icons of files|File types were shown by coloured pictures|They clashed with the design|Use the one icon family|L|S|L|D
+Map pictures|Map frames look empty until loaded|Visitors think the map is broken|Show a loading shape|L|S|M|D
+Animated pictures|Moving GIF files distract and are heavy|One may be added later|Avoid them; use a short video instead|L|S|L|R
+Background pictures|Text over photographs is hard to read|Contrast changes across the picture|Use no photographs behind text|M|S|M|D
+Picture enlargement|Readers may want to see a photograph larger|Details matter in historic pictures|Suggest opening the full picture on press|L|M|M|R
+Colour profile|Some photographs look dull on other screens|Unusual colour profiles cause it|Save new photographs in sRGB|L|S|L|R
+Print quality|Web pictures print poorly|Books and posters need more|Suggest a press page with high-quality files|L|M|M|R
+Calligraphy files|Calligraphy pictures are small GIF files|They look rough when enlarged|Request vector or large versions|M|S|M|O
+Jalsa logo|The Jalsa logo has a white square behind it|It shows as a box in dark mode|Request a version with a clear background|L|S|M|O
+Broken pictures|One missing file leaves an ugly sign|It looks neglected|Hide a picture that fails to load|M|S|M|D
+Picture dates|Readers cannot tell when a photograph was taken|Context is lost|Suggest captions with place and year|M|S|M|R
+# Icons, illustrations and graphical elements
+Icon family|Icons came from a full icon font|It loaded thousands of unused shapes|Use a small set of line icons placed directly in the page|H|M|H|D
+Line weight|Icons had mixed line weights|They looked borrowed|Draw all at the same line width|M|S|M|D
+Icon size|Icons were larger than their labels|They drew attention from words|Match icon size to the letter height|M|S|M|D
+Icon alignment|Icons sat too high beside Bangla text|Bangla letters hang from a top line|Lower them slightly to the optical middle|M|S|M|D
+Needless arrows|Arrows stood on nearly every link and button|They added nothing|Remove them|M|S|M|D
+Icons before titles|Section titles had a symbol each|Titles speak for themselves|Remove decorative ones|M|S|M|D
+Useful icons|Phone, email, place and date icons help scanning|They save reading|Keep these|M|S|M|D
+Hidden from screen readers|Icons were read as odd characters|It interrupts the sentence|Hide all icons from screen readers and name the control|H|S|H|D
+Named buttons|Icon-only buttons had no name|They could not be used without sight|Give each one a spoken name|C|S|H|D
+Social marks|Brand marks must keep their real shapes|Redrawn marks look fake|Use the official simple marks|M|S|M|D
+X mark|The old bird still stood for X|It is out of date|Use the current mark|L|S|L|D
+Search icon|The magnifier is known to all|A new symbol would confuse|Keep the standard magnifier|M|S|M|D
+Bookmark icon|Hearts or stars suggest "like"|Saving is something else|Use the bookmark ribbon|M|S|M|D
+Copy icon|Copy and share looked alike|Wrong presses followed|Use two clearly different symbols|M|S|M|D
+Theme icons|A half circle for the theme is unclear|Many do not know it|Use sun and moon|M|S|M|D
+Play icon|A play triangle looks off-centre when centred by numbers|The eye judges by weight|Move it two pixels to the right|L|S|L|D
+Menu icon|A menu icon without a name is unclear to screen readers|They hear "button"|Name it "Menu" in both languages|H|S|M|D
+Library arrow|The library item gave no hint of a menu|People expected a page|Show a small arrow that turns when open|M|S|M|D
+Emoji|WordPress loads a script to draw emoji|No page uses emoji pictures|Remove the script|M|S|M|D
+Emoji as icons|Emoji look different on every phone|They look informal|Use drawn icons instead of emoji|M|S|M|D
+Sparkles|Sparkle and star shapes have become signs of automatic design|They have no meaning here|Leave them out completely|M|S|M|D
+Illustrations|Generic drawings of people reading would be empty|Real covers and photographs exist|Use no stock illustrations|M|S|M|D
+Patterns|Geometric patterns could suggest a generic Islamic template|The community has its own identity|Use no pattern backgrounds|M|S|M|D
+Ornaments|Ornate frames around verses compete with the script|Arabic is beautiful by itself|Keep verse panels plain|H|S|M|D
+Dividers|Decorative divider pictures looked dated|A thin line is enough|Use lines or space|L|S|L|D
+Counters|A coloured circle with a number can look like an alarm|Saved pages are not urgent|Keep the badge small and in amber|L|S|L|D
+Loading ring|A large spinner in the page centre blocks reading|Work happens at one button|Show the ring inside the pressed button|M|S|M|D
+Icon colour|Coloured icons drew more attention than text|The order was reversed|Let icons take the colour of their label|M|S|M|D
+Icon meaning|The feather and cube symbols on buttons had no clear meaning|Guessing slows people|Drop icons that do not explain the action|M|S|M|D
+Download icon|Audio, summary and full text used one icon|They are different things|Use a play sign for audio and a page for text|M|S|M|D
+Google marks|Google Books and Google Play look alike in text|Readers mix them up|Keep both marks beside the names|L|S|L|D
+Verse end marks|Verse numbers in ornaments belong to the Quran font|Another font shows boxes|Always use the Quran font for them|H|S|M|D
+A missing sign|One Arabic sign on the Imam Mahdi page may show as a box|The font lacks this character|Ask the editors to replace the character in that verse|M|S|M|O
+Icon licence|Icons need a clear licence|Copied icons cause trouble|Use open licences and name them in the readme|M|S|M|D
+Right-to-left icons|Arrows point the wrong way in Arabic layouts|Arabic pages may come one day|Mirror arrows if an Arabic version is added|L|S|L|R
+Location mark|The place of a sermon was plain text among other facts|People look for the mosque's name|Mark the place with a map pin|L|S|L|D
+Stacked icons|Some headings used two or three icons in a row|The meaning was lost|Allow at most one icon per label|L|S|L|D
+Cursor|Pressable things need the hand cursor|It tells mouse users what works|Set it on all buttons|L|S|L|D
+Bullets|Custom picture bullets were uneven|They disturbed the text edge|Use simple round bullets|L|S|L|D
+New icons|Editors may paste icon codes from old posts|Unknown codes would show nothing|List the supported icon names in the readme|L|S|L|R
+# Mobile and tablet experiences
+Hero on small phones|A tall hero title could push the sermon below the fold|Phone visitors might miss it|Keep the title to about four lines at 390 pixels|H|S|H|D
+Narrow phones|The smallest phones are 320 pixels wide|Header buttons can collide|Shorten spacing and check at 320 pixels|H|S|H|D
+English name on phones|"Ahmadiyya Bangla" touched the search button|The header looked broken|Set the English name one size smaller on phones|M|S|M|D
+Finger reach|Main controls sit at the top of tall phones|One-handed use is harder|Keep the header slim and always reachable; review a bottom bar later|L|M|M|R
+Touch gaps|Controls stood too close|Taps hit the neighbour|Leave at least five pixels between round buttons|M|S|M|D
+Phone type size|Desktop text sizes are too large on phones|Few words fit in a line|Scale titles with the screen|H|S|H|D
+Bangla title length on phones|Long Bangla titles fill six lines|The text starts late|Use a smaller step for article titles|M|S|M|D
+Language on phones|The language choice could disappear into the menu on phones|Visitors would not find their language|Keep both languages visible in the top bar at every width|H|S|H|D
+Phone search|The search field covered the logo by accident|It looked like a fault|Let it take the full header width on purpose|M|S|M|D
+Keyboard on phones|The keyboard hides half of the screen|Results must stay visible|Show results directly under the field|M|S|M|D
+Zoom on focus|iPhones zoom into fields with small text|The layout jumps|Set field text to 16 pixels|H|S|M|D
+Pinch zoom|Some sites block zooming|People with weak sight need it|Never block it|C|S|H|D
+Phone videos|Videos had side margins on phones|They became tiny|Use the full column width|M|S|M|D
+Phone downloads|Download buttons stood in small columns|Labels wrapped|Stack them at full width|H|S|M|D
+Phone book grid|Three covers in a row made titles unreadable|Titles matter|Show two per row|M|S|M|D
+Phone share menu|A share menu can open past the screen edge|Half of the choices are lost|Keep the menu inside the screen on every side|M|S|M|D
+Phone article margins|Text ran close to the edge|Rounded screens cut letters|Keep at least 18 pixels each side|M|S|M|D
+Phone verse size|Large Arabic lines broke badly on phones|The rhythm was lost|Reduce the size a little and keep the line space|H|S|M|D
+Phone slides|Slides were too small to read|Dates were lost|Let one slide fill most of the width|M|S|M|D
+Phone footer|Footer columns were narrow|Links wrapped|Stack the columns|M|S|M|D
+Tablet upright|Tablets got the crowded desktop menu|Items wrapped|Use the menu button up to 1180 pixels|H|S|M|D
+Tablet homepage|A two-column hero is tight on upright tablets|The title broke into many lines|Stack it with a wide video|M|S|M|D
+Tablet book grid|The number of covers should follow the width|Fixed columns leave gaps|Fill each row with as many as fit|M|S|M|D
+Tablet contact|Form and addresses stood side by side in narrow columns|Addresses wrapped often|Keep both readable and allow the form more room|L|S|M|D
+Turning the device|Turning a phone can break fixed heights|Content is cut|Use heights that follow the screen|M|S|M|D
+Folding phones|Very narrow outer screens exist|Layouts may break|Test at 280 pixels|L|S|L|R
+Notch|Content may sit under the camera area when turned|Text is hidden|Check side margins on a phone with a notch, turned sideways|L|S|M|R
+Real iPhone|This work was tested in Chromium, not on an iPhone|Safari differs in small ways|Test menu, search, dark mode and audio on an iPhone before launch|C|S|H|O
+Real Android|Emulation cannot show true speed|Cheap phones are common in Bangladesh|Test on a low-cost Android phone with mobile data|H|S|H|O
+Phone dates|Dates broke over two lines beside small pictures|A split date is hard to read|Keep the whole date on one line|L|S|M|D
+Audio with the screen off|Sermons are played while walking|Playback must continue|Keep the phone's own audio player|M|S|M|D
+Phone sharing|WhatsApp and Messenger are the usual ways to share|They must be easy to reach|Place both among the first share buttons|M|S|M|D
+Native share|Phones have their own share sheet|It includes all apps|Consider using it as the first option|L|S|M|R
+Home screen|People may add the site to their home screen|A proper icon and name help|Add an app description file later|L|S|L|R
+Phone print|Phones can save pages as PDF|Families share sermons this way|Use the same clean print layout|L|S|M|D
+Phone filter|Filter and sort did not fit side by side|Controls wrapped badly|Give the filter its own full row|M|S|M|D
+Phone saved list|The saved panel could be wider than the screen|Buttons were cut|Limit it to the screen width|M|S|M|D
+Long words|Long names and addresses push the page wider|Sideways scrolling follows|Allow breaks in long words only when needed|H|S|M|D
+Touch highlight|A grey flash covers pressed buttons on phones|It hides our own feedback|Turn it off for buttons that have a press state|L|S|L|D
+Slow taps|Phones once waited before reacting to a tap|Waiting for a double tap feels slow|Tell the browser that buttons are not for zooming|M|S|M|D
