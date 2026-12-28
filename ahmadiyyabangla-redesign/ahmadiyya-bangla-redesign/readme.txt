@@ -1,13 +1,13 @@
 === Ahmadiyya Bangla Redesign ===
 Requires at least: 5.6
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 
 New design, English version, dark mode and quick search for ahmadiyyabangla.org.
 
 == How it works ==
-The plugin takes each finished page of the current theme and rebuilds it in the new design. Posts, pages, menus, widgets and settings are read as they are. Nothing is written to the database. If a page does not look the way the plugin expects, the old page is shown unchanged.
+The plugin takes each finished page of the current theme and rebuilds it in the new design. Posts, pages, menus, widgets and settings are read as they are. Your content is never changed; the only thing stored is a ten-minute copy of the newest titles for the homepage. If a page does not look the way the plugin expects, the old page is shown unchanged.
 
 Keep the "ahmadiyyabangla" theme active. The plugin depends on it and also loads the two licensed Arabic and Urdu fonts from it.
 

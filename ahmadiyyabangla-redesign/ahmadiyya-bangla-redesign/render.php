@@ -53,7 +53,10 @@ function abr_build($html, array $o) {
 
 	$ogImage = abr_image($main, $o);
 	if ($home) {
-		$new  = abr_home($main);
+		$fresh = empty($o['newest']) ? [] : $o['newest'];
+		foreach ($fresh as &$f) foreach ($f as &$i) $i['href'] = substr(abr_links('<a href="' . abr_e($i['href']) . '">', $o), 9, -2);
+		unset($f, $i);
+		$new  = abr_home($main, $fresh);
 		$main = $new ? $new : '<div class="wrap">' . $main . '</div>';
 	}
 	if (!$app) $main = abr_media($main);
@@ -105,7 +108,7 @@ function abr_t($k) {
 		'copy' => 'লিংক কপি করুন', 'copied' => 'কপি হয়েছে', 'top' => 'উপরে যান', 'all' => 'সব দেখুন',
 		'prev' => 'আগের', 'next' => 'পরের', 'play' => 'ভিডিও চালান', 'skip' => 'মূল অংশে যান',
 		'empty' => 'এখনও কিছু সংরক্ষণ করা হয়নি। যেকোনো পাতায় “সংরক্ষণ করুন” চাপলে তা এখানে থাকবে।',
-		'none' => 'এখনও পাওয়া যায়নি', 'link' => 'এই পাতার লিংক', 'map' => 'মানচিত্র', 'form' => 'যোগাযোগ ফর্ম', 'read' => 'পড়তে লাগবে', 'min' => 'মিনিট', 'mainnav' => 'প্রধান মেন্যু', 'bookmarks' => 'সংরক্ষিত পাতা',
+		'none' => 'এখনও পাওয়া যায়নি', 'link' => 'এই পাতার লিংক', 'map' => 'মানচিত্র', 'form' => 'যোগাযোগ ফর্ম', 'read' => 'পড়তে লাগবে', 'min' => 'মিনিট', 'mainnav' => 'প্রধান মেন্যু', 'bookmarks' => 'সংরক্ষিত পাতা', 'hold' => 'চলমান সারি থামান',
 	];
 	return $t[$k];
 }
@@ -276,7 +279,14 @@ function abr_actions($single) {
 /* ---------- home ---------- */
 
 /** Reads the old home page into named parts. Returns null when any part is missing, so nothing can be lost silently. */
-function abr_home($main) {
+/** 2026-10-03 the way the old homepage writes it: ৩-অক্টোবর, ২০২৬ */
+function abr_day($d) {
+	$m = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
+	list($y, $n, $j) = explode('-', $d);
+	return strtr((int) $j . '-' . $m[$n - 1] . ', ' . $y, ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯']);
+}
+
+function abr_home($main, array $newest = []) {
 	$doc = new DOMDocument();
 	$was = libxml_use_internal_errors(true);
 	$doc->loadHTML('<?xml encoding="utf-8"?><div id="abr">' . $main . '</div>', LIBXML_NOWARNING | LIBXML_NOERROR);
@@ -317,9 +327,22 @@ function abr_home($main) {
 	if (count($feeds) !== 6) return null;
 
 	$full = function ($i) { return preg_match('~(\S+) 450w~', $i['set'], $m) ? $m[1] : $i['img']; };
-	$head = function ($f) { return '<div class="sec-head"><h2>' . abr_e($f['name']) . '</h2><a class="more" href="' . $f['more'] . '">' . abr_t('all') . '</a></div>'; };
+	$head = function ($f, $more = '') { return '<div class="sec-head"><h2>' . abr_e($f['name']) . '</h2>' . $more . '<a class="more" href="' . $f['more'] . '">' . abr_t('all') . '</a></div>'; };
 	$pic  = function ($i, $c = 'shot') { return '<a class="' . $c . '" href="' . $i['href'] . '" tabindex="-1" aria-hidden="true"><img src="' . abr_e($i['img']) . '" alt="" loading="lazy"></a>'; };
 	$when = function ($i) { return $i['date'] ? '<p class="when">' . abr_e($i['date']) . '</p>' : ''; };
+
+	/* rows that flow from right to left; without JavaScript, or with reduced motion, they are plain sideways lists */
+	$flow = function ($k, $card) use ($feeds, $newest, $head) {
+		$f = $feeds[$k]; $seen = array_column($f['items'], 'href');
+		foreach (isset($newest[$k]) ? $newest[$k] : [] as $i) {
+			if (in_array($i['href'], $seen, true)) continue;
+			$f['items'][] = $i + ['set' => '', 'date' => $i['day'] ? abr_day($i['day']) : ''];
+		}
+		$h = '<div class="wrap">' . $head($f, '<button type="button" class="round hold" aria-pressed="false" aria-label="' . abr_t('hold') . '" hidden><span class="swap">' . abr_icon('pause') . abr_icon('play') . '</span></button>') . '</div><div class="flow"><ul>';
+		foreach ($f['items'] as $i) $h .= '<li>' . $card($i) . '</li>';
+		return $h . '</ul></div>';
+	};
+	$story = function ($i) use ($pic, $when) { return '<article>' . $pic($i) . '<div>' . $when($i) . '<h3><a href="' . $i['href'] . '">' . abr_e($i['name']) . '</a></h3></div></article>'; };
 
 	/* sermon of the week */
 	$k = $feeds['jumuarkhutba']; $s = $k['items'][0];
@@ -345,25 +368,19 @@ function abr_home($main) {
 	}
 	$h .= '</div><div class="rail-nav"><button type="button" class="round" data-go="-1" aria-label="' . abr_t('prev') . '">' . abr_icon('chevron-left') . '</button><button type="button" class="round" data-go="1" aria-label="' . abr_t('next') . '">' . abr_icon('angle-double-right') . '</button></div></section>';
 
-	/* the Khalifa: portrait, address, this week */
+	/* the Khalifa: portrait, this week, addresses */
 	$pa = $one('.//img', $widgets[0]); $pl = $one('.//p//a', $widgets[0]);
-	$h .= '<section class="wrap duo"><a class="portrait" href="' . $pl->getAttribute('href') . '"><img src="' . abr_e($pa->getAttribute('src')) . '" alt="' . abr_e($pa->getAttribute('alt')) . '" loading="lazy" width="1024" height="524"><span>' . abr_e($txt($pl)) . '</span></a><div class="stack">';
-	foreach (['this-week-with-huzoor', 'addresses-by-khalifatul-masih'] as $f) {
-		$i = $feeds[$f]['items'][0];
-		$h .= '<div class="feed">' . $head($feeds[$f]) . '<article class="row-item">' . $pic($i) . '<div>' . $when($i) . '<h3><a href="' . $i['href'] . '">' . abr_e($i['name']) . '</a></h3></div></article></div>';
-	}
-	$h .= '</div></section>';
-
-	/* press */
-	$i = $feeds['press']['items'][0];
-	$h .= '<section class="wrap press">' . $head($feeds['press']) . '<article>' . $pic($i, 'shot wide') . '<div>' . $when($i) . '<h3><a href="' . $i['href'] . '">' . abr_e($i['name']) . '</a></h3></div></article></section>';
+	$h .= '<section class="wrap duo"><a class="portrait" href="' . $pl->getAttribute('href') . '"><img src="' . abr_e($pa->getAttribute('src')) . '" alt="' . abr_e($pa->getAttribute('alt')) . '" loading="lazy" width="1024" height="524"><span class="glass">' . abr_e($txt($pl)) . '</span></a><div class="stack">';
+	$h .= $head($feeds['this-week-with-huzoor']) . $story($feeds['this-week-with-huzoor']['items'][0]) . '</div></section>'
+		. '<section class="flows talks">' . $flow('addresses-by-khalifatul-masih', $story) . '</section>'
+		. '<section class="flows press">' . $flow('press', $story) . '</section>';
 
 	/* books and articles */
-	$h .= '<section class="shelf"><div class="wrap"><div>' . $head($feeds['library']) . '<ul class="books">';
-	foreach ($feeds['library']['items'] as $i) $h .= '<li><a href="' . $i['href'] . '"><img src="' . abr_e($full($i)) . '" alt="" loading="lazy" width="450" height="700"><span>' . abr_e($i['name']) . '</span></a></li>';
-	$h .= '</ul></div><div>' . $head($feeds['article']) . '<ul class="lines">';
+	$h .= '<section class="flows shelf">' . $flow('library', function ($i) use ($full) {
+		return '<a href="' . $i['href'] . '"><img src="' . abr_e($full($i)) . '" alt="" loading="lazy" width="450" height="700"><span>' . abr_e($i['name']) . '</span></a>';
+	}) . '<div class="wrap reads">' . $head($feeds['article']) . '<ul class="lines">';
 	foreach ($feeds['article']['items'] as $i) $h .= '<li><a href="' . $i['href'] . '">' . abr_e($i['name']) . '</a></li>';
-	$h .= '</ul><a class="btn" href="' . $news->getAttribute('href') . '">' . abr_e($txt($news)) . '</a></div></div></section>';
+	$h .= '</ul><a class="btn" href="' . $news->getAttribute('href') . '">' . abr_e($txt($news)) . '</a></div></section>';
 
 	/* belief */
 	foreach ($essays as $n => $c) {
@@ -433,7 +450,7 @@ function abr_shell(array $p, array $o) {
 	. '<p class="arabic bism" lang="ar">بِسۡمِ اللّٰہِ الرَّحۡمٰنِ الرَّحِیۡمِ</p>'
 	. '<div class="prefs"><div class="seg" data-pill role="group" aria-label="' . abr_t('lang') . '"><a href="' . $url('bn') . $q . '" lang="bn" hreflang="bn" data-keep' . ($en ? '' : ' aria-current="true"') . '>বাংলা</a><a href="' . $url('en') . $q . '" lang="en" hreflang="en"' . ($en ? ' aria-current="true"' : '') . '>English</a></div>'
 	. '<button type="button" class="switch" role="switch" aria-checked="false" aria-label="' . abr_t('theme') . '"><span class="knob"><span class="swap">' . abr_icon('sun') . abr_icon('moon') . '</span></span></button></div></div></div>'
-	. '<div class="top"><div class="wrap"><a class="brand" href="' . $root . '"><img src="' . $o['assets'] . '/emblem.svg" alt="" width="48" height="48"><span><strong>আহ্‌মদীয়া বাংলা</strong><small>' . ABR_WELCOME . '</small></span></a>'
+	. '<div class="top' . ($p['home'] ? ' over' : '') . '"><div class="wrap"><a class="brand" href="' . $root . '"><img src="' . $o['assets'] . '/emblem.svg" alt="" width="48" height="48"><span><strong>আহ্‌মদীয়া বাংলা</strong><small>' . ABR_WELCOME . '</small></span></a>'
 	. '<nav id="nav" aria-label="' . abr_t('mainnav') . '"><ul data-pill>' . $nav . '</ul></nav>'
 	. '<div class="tools"><form class="find" action="' . $root . 'search/" method="get" role="search"><input type="search" name="q" placeholder="' . abr_t('search') . '" aria-label="' . abr_t('search') . '" autocomplete="off"><button type="submit" class="round" aria-label="' . abr_t('search') . '">' . abr_icon('search') . '</button><div class="pop hits" aria-live="polite"></div></form>'
 	. '<button type="button" class="round" data-menu="saved" aria-expanded="false" aria-controls="saved" aria-label="' . abr_t('bookmarks') . '">' . abr_icon('bookmark') . '<b class="count" hidden></b></button>'

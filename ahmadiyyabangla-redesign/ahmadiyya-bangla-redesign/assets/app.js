@@ -48,7 +48,7 @@
   const shut = focus => { if (!open) return; const { b, m } = open; m.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); open = null; focus && b.focus() };
   const show = (b, m) => {
     shut(); const r = b.getBoundingClientRect();
-    if (m.parentElement !== document.body && m.id === 'lib-menu') { m.style.top = b.offsetHeight + 8 + 'px'; m.style.right = '0'; m.parentElement.style.position = 'relative' }
+    if (m.parentElement !== document.body && m.id === 'lib-menu') { m.style.top = b.offsetHeight + 20 + 'px'; m.style.right = '0'; m.parentElement.style.position = 'relative' }
     else {
       document.body.append(m);
       const w = m.offsetWidth, left = Math.max(12, Math.min(r.left, innerWidth - w - 12)), sticky = b.closest('.top');
@@ -223,6 +223,49 @@
   }).catch(() => {});
   q.addEventListener('focus', () => hits.childElementCount && q.value.trim().length > 1 && hits.classList.add('open'));
 
+  /* rows that flow from right to left. They stop under the pointer, while something in them has focus, off screen and on request; they can be dragged, swiped and scrolled sideways. */
+  if (!calm.matches) {
+    let held = store.get('abr-flow') === 'off'; const syncs = [], holds = $$('.hold');
+    $$('.flow').forEach(box => {
+      const row = $('ul', box), set = [...row.children]; if (set.length < 4) return;
+      // the browser would fetch all thirty pictures at once; hold each back until it is about to come into view
+      $$('img', row).forEach(i => { if (i.complete && i.naturalWidth) return; i.dataset.src = i.src; i.src = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==' });
+      const copies = Math.ceil(Math.max(screen.width, innerWidth) / row.offsetWidth) + 1;
+      for (let i = 1; i < copies; i++) row.append(...set.map(li => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); $$('a', c).forEach(a => a.tabIndex = -1); return c }));
+      box.classList.add('go');
+      const long = row.offsetWidth / copies / 34 * 1000; // 34 pixels a second: slow enough to read a title as it passes
+      const run = row.animate({ transform: ['none', `translateX(${-100 / copies}%)`] }, { duration: long, iterations: Infinity });
+      let near = false, busy = false, from = null, last = 0, speed = 0, moved = false;
+      const sync = () => { if (held) speed = 0; near && !busy && from === null && !held ? run.play() : run.pause() }; syncs.push(sync);
+      const shift = px => { run.currentTime = ((run.currentTime - px * long / (row.offsetWidth / copies)) % long + long) % long };
+      const coast = () => { if (from !== null || Math.abs(speed) < .3) return sync(); shift(speed); speed *= .95; requestAnimationFrame(coast) };
+      const load = i => {
+        if (!i.dataset.src) return;
+        i.classList.add('wait'); i.onload = () => i.classList.remove('wait'); i.onerror = () => { i.classList.remove('wait'); i.style.visibility = 'hidden' };
+        i.loading = 'eager'; i.src = i.dataset.src; delete i.dataset.src;
+      };
+      const soon = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) { load(e.target); soon.unobserve(e.target) } }), { root: box, rootMargin: '0px 500px' });
+      new IntersectionObserver(([e]) => { near = e.isIntersecting; sync(); if (near && !box.dataset.seen) { box.dataset.seen = 1; $$('img', row).forEach(i => soon.observe(i)) } }, { rootMargin: '200px 0px' }).observe(box);
+      box.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { busy = true; sync() } });
+      box.addEventListener('pointerleave', () => { busy = false; sync() });
+      row.addEventListener('focusin', e => { if (!e.target.matches(':focus-visible')) return; busy = true; sync(); run.currentTime = e.target.closest('li').offsetLeft / (row.offsetWidth / copies) * long });
+      row.addEventListener('focusout', () => { busy = false; sync() });
+      box.addEventListener('pointerdown', e => { if (e.button) return; from = last = e.clientX; speed = 0; moved = false; sync() });
+      box.addEventListener('pointermove', e => {
+        if (from === null) return;
+        if (!moved && Math.abs(e.clientX - from) > 6) { moved = true; box.setPointerCapture(e.pointerId); box.classList.add('held') }
+        if (moved) { speed = e.clientX - last; shift(speed) } last = e.clientX;
+      });
+      const drop = () => { if (from === null) return; from = null; box.classList.remove('held'); coast() };
+      box.addEventListener('pointerup', drop); box.addEventListener('pointercancel', drop);
+      box.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false } }, true);
+      box.addEventListener('dragstart', e => e.preventDefault());
+      box.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); shift(-e.deltaX) } }, { passive: false });
+    });
+    const tell = () => { holds.forEach(b => b.setAttribute('aria-pressed', held)); syncs.forEach(f => f()) };
+    holds.forEach(b => { b.hidden = !syncs.length; b.onclick = () => { held = !held; store.set('abr-flow', held ? 'off' : ''); tell() } }); tell();
+  }
+
   /* video, documents, pictures: skeleton hands off to content */
   document.addEventListener('click', e => {
     const b = e.target.closest('.yt'); if (!b) return;
@@ -248,6 +291,22 @@
       const to = d > 0 && rail.scrollLeft > end - 8 ? 0 : d < 0 && rail.scrollLeft < 8 ? end : rail.scrollLeft + d * step;
       rail.scrollTo({ left: to, behavior: calm.matches ? 'auto' : 'smooth' });
     });
+  }
+
+  /* over the dark hero the header glass is dark; over the page it is light */
+  const over = $('.top.over'), hero = $('.hero');
+  if (over && hero) new IntersectionObserver(([e]) => over.classList.toggle('over', e.isIntersecting), { rootMargin: '-40px 0px -85%' }).observe(hero);
+
+  /* a lens for the round glass controls: the middle is clear, the edge pulls in what lies around it (only Chrome and Edge can draw it) */
+  if (navigator.userAgentData && $('.yt-go,.to-top')) {
+    const n = 80, c = document.createElement('canvas'), x = c.getContext('2d'), d = x.createImageData(n, n); c.width = c.height = n;
+    for (let i = 0; i < n * n; i++) {
+      const u = (i % n + .5) / n * 2 - 1, v = (Math.floor(i / n) + .5) / n * 2 - 1, k = Math.min(1, Math.hypot(u, v)) ** 5;
+      d.data.set([128 - u * k * 127, 128 - v * k * 127, 128, 255], i * 4);
+    }
+    x.putImageData(d, 0, 0);
+    document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lens" x="0" y="0" width="1" height="1" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB"><feImage href="${c.toDataURL()}" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale=".7" xChannelSelector="R" yChannelSelector="G"/></filter></svg>`);
+    root.classList.add('lens');
   }
 
   /* pointer-only touches: the main button leans in, the library panel lights up */

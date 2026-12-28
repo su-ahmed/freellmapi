@@ -36,4 +36,7 @@ $long = abr_render(str_replace('class="page"', 'class="single single-post"', str
 check(strpos($long, '<meta name="description" content="' . abr_text($line)) !== false, 'description is the first sentence');
 check(preg_match('~<script type="application/ld\+json">(.*?)</script>~s', $long, $m) && isset(json_decode($m[1], true)['@graph'][0]['@type']), 'facts for search engines are valid');
 check(strpos($long, 'পড়তে লাগবে ১০ মিনিট') !== false || strpos($long, 'পড়তে লাগবে ১১ মিনিট') !== false, 'reading time');
+// Dates in the flowing rows are written like the old homepage, and every month is known in English.
+check(abr_day('2026-10-03') === '৩-অক্টোবর, ২০২৬', 'date as the old homepage writes it');
+for ($m = 1; $m < 13; $m++) check(abr_word(abr_day(sprintf('2026-%02d-09', $m))) === date('j F Y', mktime(0, 0, 0, $m, 9, 2026)), "month $m in English");
 echo "ok\n";
