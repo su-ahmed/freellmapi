@@ -4,8 +4,8 @@
   const store = { get: k => { try { return localStorage.getItem(k) } catch { return null } }, set: (k, v) => { try { localStorage.setItem(k, v) } catch {} } };
   const num = n => n.toLocaleString(en ? 'en' : 'bn-BD', { useGrouping: false });
   const T = en
-    ? { undo: 'Undo', removed: 'Removed', filter: 'Filter this list', items: 'items', of: 'of', newest: 'Newest', oldest: 'Oldest', az: 'A to Z', za: 'Z to A', none: 'Nothing matches these words. Try a shorter word or a different spelling.', fail: 'Suggestions could not load. Press Enter to search instead.', move: 'Reorder', del: 'Remove', pdf: 'The document could not be shown here. Use the download button instead.' }
-    : { undo: 'ফিরিয়ে আনুন', removed: 'সরানো হয়েছে', filter: 'এই তালিকায় খুঁজুন', items: 'টি', of: '/', newest: 'নতুন আগে', oldest: 'পুরোনো আগে', az: 'ক - খ', za: 'খ - ক', none: 'এই শব্দে কিছু পাওয়া যায়নি। ছোট শব্দ বা অন্য বানানে চেষ্টা করুন।', fail: 'পরামর্শ আনা যায়নি। এন্টার চাপলে অনুসন্ধান হবে।', move: 'ক্রম বদলান', del: 'সরান' };
+    ? { undo: 'Undo', removed: 'Removed', filter: 'Filter this list', items: 'items', of: 'of', newest: 'Newest', oldest: 'Oldest', az: 'A to Z', za: 'Z to A', none: 'Nothing matches these words. Try a shorter word or a different spelling.', fail: 'Suggestions could not load. Check your connection, or press Enter to search instead.', again: 'Try again', nocopy: 'The link could not be copied. Copy it from the address bar instead.', move: 'Reorder', del: 'Remove', pdf: 'The document could not be shown here. Use the download button instead.' }
+    : { undo: 'ফিরিয়ে আনুন', removed: 'সরানো হয়েছে', filter: 'এই তালিকায় খুঁজুন', items: 'টি', of: '/', newest: 'নতুন আগে', oldest: 'পুরোনো আগে', az: 'ক - খ', za: 'খ - ক', none: 'এই শব্দে কিছু পাওয়া যায়নি। ছোট শব্দ বা অন্য বানানে চেষ্টা করুন।', fail: 'পরামর্শ আনা যায়নি। ইন্টারনেট সংযোগ দেখুন, অথবা এন্টার চেপে অনুসন্ধান করুন।', again: 'আবার চেষ্টা করুন', nocopy: 'লিংক কপি করা যায়নি। ঠিকানা-বার থেকে কপি করুন।', move: 'ক্রম বদলান', del: 'সরান' };
   const icon = (n, from) => { const s = $(from); return s ? s.outerHTML : '' };
 
   /* theme: the knob squashes as it lands */
@@ -71,8 +71,20 @@
     }
   });
   const burger = $('.burger'), nav = $('#nav');
-  burger.onclick = () => burger.setAttribute('aria-expanded', nav.classList.toggle('open'));
+  burger.onclick = e => {
+    const on = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', on);
+    if (on && !e.detail) $('a', nav).focus(); // opened from the keyboard: the menu comes before this button in the page
+  };
   document.addEventListener('click', e => nav.classList.contains('open') && !e.target.closest('.top') && burger.click());
+
+  /* working state: a button that leaves the page or fetches a file answers at once and ignores a second press */
+  const busy = (b, ms) => { b.setAttribute('aria-busy', 'true'); setTimeout(() => b.removeAttribute('aria-busy'), ms) };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a.btn[href]');
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || a.dataset.bsToggle || !/^http/.test(a.href) || (a.hash && a.pathname === location.pathname)) return;
+    busy(a, a.target === '_blank' || a.href.includes('download') ? 1200 : 8000);
+  });
+  addEventListener('pageshow', () => $$('[aria-busy]').forEach(b => b.removeAttribute('aria-busy')));
 
   const toast = (text, act, label) => {
     const t = $('.toast'); t.textContent = text; clearTimeout(toast.t);
@@ -149,18 +161,20 @@
 
   /* copy link */
   const copy = async text => {
-    try { await navigator.clipboard.writeText(text) } catch { const i = document.createElement('textarea'); i.value = text; document.body.append(i); i.select(); document.execCommand('copy'); i.remove() }
+    try { await navigator.clipboard.writeText(text); return true } catch { const i = document.createElement('textarea'); i.value = text; document.body.append(i); i.select(); const ok = document.execCommand('copy'); i.remove(); return ok }
   };
   $$('[data-copy]').forEach(b => b.onclick = async () => {
-    await copy(location.href); const l = $('.lb', b), was = l.dataset.was || (l.dataset.was = l.textContent);
+    if (!await copy(location.href)) return toast(T.nocopy);
+    const l = $('.lb', b), was = l.dataset.was || (l.dataset.was = l.textContent);
     b.classList.add('done'); l.textContent = l.dataset.done; clearTimeout(b.t); b.t = setTimeout(() => { b.classList.remove('done'); l.textContent = was }, 2200);
   });
   // Press pages define their own urlCopy with a browser alert when the page is ready; ours has to come after it.
-  document.addEventListener('DOMContentLoaded', () => { window.urlCopy = () => { const i = $('#myCurrentUrl'); i && copy(i.value).then(() => toast(en ? 'Copied' : 'কপি হয়েছে')) } });
+  document.addEventListener('DOMContentLoaded', () => { window.urlCopy = () => { const i = $('#myCurrentUrl'); i && copy(i.value).then(ok => toast(ok ? (en ? 'Copied' : 'কপি হয়েছে') : T.nocopy)) } });
 
   /* search grows from its icon; results replace the skeleton in place */
   const form = $('.find'), q = $('input', form), hits = $('.hits', form);
   $('button', form).onclick = e => { if (!q.value.trim()) { e.preventDefault(); form.classList.add('open'); q.focus() } };
+  form.addEventListener('submit', () => busy($('.round', form), 8000));
   let timer, turn = 0, index;
   const results = l => {
     hits.replaceChildren(...(l.length ? l.map(h => { const a = document.createElement('a'); a.href = h.url; a.textContent = h.title; return a }) : [Object.assign(document.createElement('p'), { textContent: T.none })]));
@@ -185,7 +199,11 @@
         l = (await fetch(`${api}?per_page=7&_fields=title,url&search=${encodeURIComponent(term)}`).then(r => r.ok ? r.json() : Promise.reject())).map(i => ({ title: plain(i.title), url: i.url }));
       }
       if (me === turn) results(l);
-    } catch { if (me === turn) hits.innerHTML = `<p>${T.fail}</p>` }
+    } catch {
+      if (me !== turn) return;
+      hits.innerHTML = `<p>${T.fail}<br><button type="button" class="btn">${T.again}</button></p>`;
+      $('button', hits).onclick = () => { q.focus(); look(term) };
+    }
   };
   q.addEventListener('input', () => { clearTimeout(timer); const v = q.value.trim(); if (v.length < 2) { turn++; hits.classList.remove('open'); return } timer = setTimeout(look, 260, v) });
   form.addEventListener('focusout', e => { if (!form.contains(e.relatedTarget)) { hits.classList.remove('open'); if (!q.value) form.classList.remove('open') } });
@@ -213,7 +231,7 @@
     f.onload = () => w.classList.add('ready'); b.replaceWith(w); f.focus();
   });
   $$('.frame iframe').forEach(f => { const ok = () => f.parentNode.classList.add('ready'); f.addEventListener('load', ok); });
-  $$('main img').forEach(i => {
+  $$('main img[loading=lazy]').forEach(i => {
     const bad = () => { i.classList.remove('wait'); if (/hqdefault|\/0\.jpg/.test(i.src)) i.style.visibility = 'hidden' };
     if (i.complete) { if (!i.naturalWidth && i.loading !== 'lazy') bad(); if (i.naturalWidth || i.loading !== 'lazy') return }
     i.classList.add('wait'); i.addEventListener('load', () => i.classList.remove('wait'), { once: true }); i.addEventListener('error', bad, { once: true });
@@ -244,13 +262,13 @@
   const box = $('.covers,.list,.tiles,.t-alltopics .tab-pane.active');
   const kids = box ? [...box.children].filter(c => c.matches('.card,p,[class*=col-]') && c.textContent.trim()) : [];
   if (kids.length >= 12) {
-    const books = box.matches('.covers'), dated = box.matches('.list') || !!$('.badge', box), kit = document.createElement('div'); kit.className = 'kit';
+    const books = box.matches('.covers'), dated = box.matches('.list') || !!$('.badge', box), slot = $('.kit:empty'), kit = slot || document.createElement('div'); kit.className = 'kit';
     const opts = books ? [T.az, T.za] : dated ? [T.newest, T.oldest] : null;
     kit.innerHTML = `<input type="search" placeholder="${T.filter}" aria-label="${T.filter}"><span class="num" role="status"></span>` + (opts ? `<div class="seg" data-pill role="group">${opts.map((o, i) => `<button type="button" data-d="${i}">${o}</button>`).join('')}</div>` : '');
     const out = $('.num', kit), fmt = n => en ? `${num(n)} ${T.items}` : num(n) + T.items, all = () => $$(':scope > *', box);
     const key = e => e.textContent.trim().toLowerCase(); let word = '';
-    if (box.closest('.tab-content')) box.closest('.card').before(kit); else box.before(kit);
-    const srt = $('.clearfix', box.parentElement); if (books && srt && $('a[href*="view="]', srt)) srt.remove();
+    if (!slot) (box.closest('.tab-content') ? box.closest('.card') : box).before(kit);
+    const srt = $('.clearfix', box.parentElement); if (books && srt && srt.offsetParent && $('a[href*="view="]', srt)) srt.remove();
     let dir = books ? -1 : 0; const btns = $$('[data-d]', kit), name = new Intl.Collator(en ? 'en' : 'bn', { numeric: true });
     const set = i => { dir = i; btns.forEach(b => b.setAttribute('aria-pressed', +b.dataset.d === i)) };
     if (opts) { if (!books) set(0); pill($('.seg', kit)) }
@@ -265,7 +283,7 @@
       let n = 0; glide(() => kids.filter(k => !k.hidden), () => { kids.forEach(k => { k.hidden = !!word && !key(k).normalize('NFC').includes(word); k.hidden || n++ }) });
       count(out, n, fmt); let m = $('.nohit', kit.parentElement); if (!n && !m) { m = Object.assign(document.createElement('p'), { className: 'nohit', textContent: T.none }); kit.after(m) } else if (n && m) m.remove();
     });
-  }
+  } else $$('.kit:empty').forEach(k => k.hidden = true);
 
   /* tapped picture carries over to the page it opens */
   const lead = $('.is-single .yt img,.is-single .wp-post-image'); if (lead) lead.style.viewTransitionName = 'shot';

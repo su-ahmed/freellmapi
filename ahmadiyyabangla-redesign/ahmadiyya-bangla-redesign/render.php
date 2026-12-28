@@ -6,6 +6,7 @@
  * If a page does not look like the theme we know, the original HTML is returned untouched.
  */
 
+const ABR_WELCOME = 'আহ্‌মদীয়া মুসলিম জামা’তের বাংলা ওয়েবসাইটের ভুবনে স্বাগতম';
 const ABR_HOSTS = '(?:https?:)?//(?:www\.)?ahmadiyyabangla\.org';
 
 /** @param array $o lang, path (without /en), home (no trailing slash), assets (URL), ver, analytics */
@@ -56,7 +57,7 @@ function abr_build($html, array $o) {
 		$main = $new ? $new : '<div class="wrap">' . $main . '</div>';
 	}
 	if (!$app) $main = abr_media($main);
-	if (!$home && !$app) $main = abr_page($title, $crumb, $main, $body, $o);
+	if (!$home && !$app) $main = abr_page($title, $crumb, abr_repair($main, $title), $body, $o);
 
 	$menu = abr_links($menu[1], $o);
 	$foot = abr_links($foot[1], $o);
@@ -71,7 +72,11 @@ function abr_build($html, array $o) {
 	if ($left > 350) $page = str_replace('<div class="body', '<div lang="bn" class="body', $page); // screen readers and browser translation need to know
 	$page = str_replace('<!--abr:notice-->', $left > 350 ? abr_notice($o) : '', $page);
 
-	$h   = abr_head($head[1], $page, $title, $ogImage, $app, $o);
+	// The first video still is usually the largest thing on screen: fetch it first, the rest when they come near.
+	$n = 0;
+	$page = preg_replace_callback('~<img (?=src="https://img\.youtube\.com[^>]*height="360")~', function () use (&$n) { return $n++ ? '<img loading="lazy" ' : '<img fetchpriority="high" '; }, $page);
+
+	$h   = abr_head($head[1], $page, $title, $ogImage, $app, $o + ['front' => $home, 'post' => strpos($body, 'single') !== false, 'tail' => $tail]);
 	$bs  = $app || strpos($page, 'data-bs-toggle') !== false || strpos($page, 'data-bs-ride') !== false;
 	$tail = preg_replace('~<script id="customjs-js"[^>]*></script>~', '', $tail);
 	$gtm = !empty($o['analytics']) && preg_match('~<noscript><iframe src="https://www\.googletagmanager.*?</noscript>~s', $html, $m) ? $m[0] : '';
@@ -100,7 +105,7 @@ function abr_t($k) {
 		'copy' => 'লিংক কপি করুন', 'copied' => 'কপি হয়েছে', 'top' => 'উপরে যান', 'all' => 'সব দেখুন',
 		'prev' => 'আগের', 'next' => 'পরের', 'play' => 'ভিডিও চালান', 'skip' => 'মূল অংশে যান',
 		'empty' => 'এখনও কিছু সংরক্ষণ করা হয়নি। যেকোনো পাতায় “সংরক্ষণ করুন” চাপলে তা এখানে থাকবে।',
-		'none' => 'এখনও পাওয়া যায়নি', 'mainnav' => 'প্রধান মেন্যু', 'bookmarks' => 'সংরক্ষিত পাতা',
+		'none' => 'এখনও পাওয়া যায়নি', 'link' => 'এই পাতার লিংক', 'map' => 'মানচিত্র', 'form' => 'যোগাযোগ ফর্ম', 'read' => 'পড়তে লাগবে', 'min' => 'মিনিট', 'mainnav' => 'প্রধান মেন্যু', 'bookmarks' => 'সংরক্ষিত পাতা',
 	];
 	return $t[$k];
 }
@@ -143,6 +148,47 @@ function abr_title($main, $crumb) {
 	return [abr_crumb($crumb), $main];
 }
 function abr_crumb($crumb) { return preg_match('~breadcrumb-item active">(.*?)</li>~s', $crumb, $m) ? strip_tags($m[1]) : ''; }
+
+/** Repairs in the old markup that only show up with a keyboard or a screen reader. The words stay as they are. */
+function abr_repair($s, $title) {
+	$name = abr_e(abr_text($title));
+	$s = preg_replace('~(<a\b[^>]*>)\s*\1~', '$1', $s); // a link opened twice leaves an empty one behind
+	$s = preg_replace('~<li( id="custom_html-\d+" class="[^"]*")>((?:(?!</?li\b).)*)</li>~s', '<div$1>$2</div>', $s);
+	$s = preg_replace('~<th([^>]*)>\s*</th>~', '<td$1></td>', $s);
+	$s = preg_replace_callback('~<button type="button" data-bs-target="[^"]*" data-bs-slide-to="(\d+)"(?![^>]*aria-label)~', function ($m) { return $m[0] . ' aria-label="' . ($m[1] + 1) . '"'; }, $s);
+	$s = preg_replace('~<input(?=[^>]*id="myCurrentUrl")(?![^>]*aria-label)~', '<input aria-label="' . abr_t('link') . '"', $s);
+	$s = preg_replace_callback('~<iframe\b(?![^>]*\btitle=)[^>]*~', function ($m) use ($name) {
+		return $m[0] . ' title="' . (strpos($m[0], '/maps/') ? abr_t('map') : (strpos($m[0], '/forms/') ? abr_t('form') : $name)) . '"';
+	}, $s);
+	// Banner art spells out the page title. Pictures without any description elsewhere are decoration beside their caption.
+	$n = 0;
+	$s = preg_replace_callback('~<img\b[^>]*>~', function ($m) use ($name, &$n) {
+		$i = $m[0]; $n++;
+		if (!preg_match('~\balt=~', $i)) $i = str_replace('<img', '<img alt="' . (strpos($i, 'banner') ? $name : '') . '"', $i);
+		if ($n > 3 && strpos($i, 'loading=') === false) $i = str_replace('<img', '<img loading="lazy"', $i);
+		return $i;
+	}, $s);
+	// A thumbnail that repeats the words next to it would be read out twice.
+	$s = preg_replace_callback('~(<img\b[^>]*\balt=")([^"]{8,})("[^>]*>)(?=(.{0,900}))~s', function ($m) {
+		$near = preg_replace('~[\xC0-\xFF]?[\x80-\xBF]*$~', '', $m[4]); // the window counts bytes, so drop a letter cut in half
+		return strpos(abr_text($near), abr_norm($m[2])) !== false ? $m[1] . $m[3] : $m[0];
+	}, $s);
+	// A paragraph inside a link inside a paragraph makes browsers split the link in two.
+	$s = preg_replace('~(<a\b[^>]*>\s*)<p>(\s*<img\b[^>]*>\s*)</p>~', '$1$2', $s);
+	// A picture that links to the same place as the title beside it is one stop, not two.
+	$s = preg_replace_callback('~<a\b([^>]*\bhref="([^"]+)"[^>]*)>(\s*<img\b[^>]*>\s*)</a>(?=(.{0,1800}))~s', function ($m) {
+		return strpos($m[4], 'href="' . $m[2] . '"') === false ? $m[0] : '<a' . $m[1] . ' tabindex="-1" aria-hidden="true">' . $m[3] . '</a>';
+	}, $s);
+	// Headings step down one level at a time; the class keeps the size they had.
+	$prev = 1; $stack = [];
+	return preg_replace_callback('~<(/?)h([2-6])\b([^>]*)>~', function ($m) use (&$prev, &$stack) {
+		if ($m[1]) { $l = array_pop($stack); return '</h' . ($l ?: $m[2]) . '>'; }
+		$l = min((int) $m[2], $prev + 1); $prev = $l; $stack[] = $l;
+		if ($l === (int) $m[2]) return $m[0];
+		$c = strpos($m[3], 'class="') !== false ? str_replace('class="', 'class="h' . $m[2] . ' ', $m[3]) : ' class="h' . $m[2] . '"' . $m[3];
+		return "<h$l$c>";
+	}, $s);
+}
 
 /* ---------- media ---------- */
 
@@ -210,9 +256,14 @@ function abr_page($title, $crumb, $main, $body, array $o) {
 	$main = preg_replace('~sizes="[^"]*96px[^"]*"~', 'sizes="(max-width: 575px) 45vw, 190px"', $main);
 	// Sermons and press releases separate paragraphs with a line break; give them room.
 	if ($single && in_array($type, ['jumuarkhutba', 'press', 'videos'], true)) $main = preg_replace('~<br\s*/?>\s*\n(?=\s*\S)~', '<br><span class="gap"></span>', $main);
+	if (preg_match('~<div class="row (?:covers|tiles)">~', $main) && substr_count($main, 'class="card-body') >= 12) $main = preg_replace('~<div class="row (?:covers|tiles)">~', '<div class="kit"></div>$0', $main, 1);
+	// About 180 Bangla words a minute; only worth saying for a real read.
+	$words = $single ? count(explode(' ', abr_text($main))) : 0;
+	if ($words > 700) $date .= '<p class="when read">' . abr_t('read') . ' ' . strtr((string) max(1, round($words / 180)), ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯']) . ' ' . abr_t('min') . '</p>';
+	if (strpos($body, 'error404') !== false) $main .= '<p><a class="btn btn-main" href="' . $o['home'] . ($o['lang'] === 'en' ? '/en' : '') . '/">প্রচ্ছদ</a></p>';
 	$list = in_array($type, ['jumuarkhutba_archives', 'press_archives'], true) ? ' list' : '';
-	return '<div class="wrap sheet t-' . $type . ($single ? ' is-single' : '') . '">'
-		. '<header class="page-head">' . $crumb . $h1 . $date . ($title && strpos($body, 'error404') === false ? abr_actions($single) : '') . '</header>'
+	return '<div class="wrap sheet t-' . $type . ($single ? ' is-single' : '') . ($words > 700 ? ' is-long' : '') . '">'
+		. '<header class="page-head" data-url="' . $o['home'] . ($o['lang'] === 'en' ? '/en' : '') . $o['path'] . '">' . $crumb . $h1 . $date . ($title && strpos($body, 'error404') === false ? abr_actions($single) : '') . '</header>'
 		. '<!--abr:notice--><div class="body' . $list . '">' . $main . '</div></div>';
 }
 
@@ -273,18 +324,22 @@ function abr_home($main) {
 	/* sermon of the week */
 	$k = $feeds['jumuarkhutba']; $s = $k['items'][0];
 	$yt = preg_match('~/vi/([\w-]{11})/~', $s['img'], $m) ? $m[1] : '';
-	$h = '<section class="hero"><div class="wrap"><div class="hero-t"><h1><a href="' . $s['href'] . '">' . abr_e($s['name']) . '</a></h1>'
+	$dir = '';
+	foreach ($q('.//a', $widgets[1]) as $a) $dir .= '<li><a href="' . $a->getAttribute('href') . '">' . abr_e($txt($a)) . '</a></li>';
+	$h = '<section class="hero spot"><div class="wrap"><h1>' . ABR_WELCOME . '</h1>'
+		. '<div class="library"><h2>' . abr_e($txt($one('.//h3', $widgets[1]))) . '</h2><ul>' . $dir . '</ul></div>'
+		. '<div class="week"><div class="week-t"><h2><a href="' . $s['href'] . '">' . abr_e($s['name']) . '</a></h2>'
 		. '<p class="hero-m"><a href="' . $k['more'] . '">' . abr_e($k['name']) . '</a><time>' . abr_e($s['date']) . '</time></p>'
 		. '<a class="btn btn-main magnetic" href="' . $s['href'] . '">বিস্তারিত</a></div><div class="hero-v">'
-		. ($yt ? '<div class="ratio ratio-16x9"><iframe src="https://www.youtube.com/embed/' . $yt . '" title="' . abr_e($s['name']) . '"></iframe></div>' : $pic($s)) . '</div></div></section>';
+		. ($yt ? '<div class="ratio ratio-16x9"><iframe src="https://www.youtube.com/embed/' . $yt . '" title="' . abr_e($s['name']) . '"></iframe></div>' : $pic($s)) . '</div></div></div></section>';
 
 	/* announcements */
 	$h .= '<section class="wrap slides" aria-roledescription="carousel"><div class="rail" tabindex="0">';
-	foreach ($slides as $sl) {
+	foreach ($slides as $at => $sl) {
 		$img = $one('.//img', $sl); $a = $one('.//a', $sl);
 		if (!$img || !$a) return null;
 		$cap = $one(".//*[{$has('jk-slider')}]", $sl);
-		$h .= '<a class="slide' . ($cap ? ' has-cap' : '') . '" href="' . $a->getAttribute('href') . '"><img src="' . abr_e($img->getAttribute('src')) . '" alt="' . abr_e($img->getAttribute('alt')) . '" width="730" height="240">';
+		$h .= '<a class="slide' . ($cap ? ' has-cap' : '') . '" href="' . $a->getAttribute('href') . '"><img src="' . abr_e($img->getAttribute('src')) . '" alt="' . abr_e($img->getAttribute('alt')) . '" width="730" height="240"' . ($at > 1 ? ' loading="lazy"' : '') . '>';
 		if ($cap) $h .= '<span class="cap"><span>' . abr_e($txt($one('.//p', $cap))) . '</span><strong>' . abr_e($txt($one('.//h2', $cap))) . '</strong></span>';
 		$h .= '<span class="btn btn-sm">' . abr_e($txt($a)) . '</span></a>';
 	}
@@ -309,11 +364,6 @@ function abr_home($main) {
 	$h .= '</ul></div><div>' . $head($feeds['article']) . '<ul class="lines">';
 	foreach ($feeds['article']['items'] as $i) $h .= '<li><a href="' . $i['href'] . '">' . abr_e($i['name']) . '</a></li>';
 	$h .= '</ul><a class="btn" href="' . $news->getAttribute('href') . '">' . abr_e($txt($news)) . '</a></div></div></section>';
-
-	/* library directory */
-	$h .= '<section class="wrap"><div class="library spot"><h2>' . abr_e($txt($one('.//h3', $widgets[1]))) . '</h2><ul>';
-	foreach ($q('.//a', $widgets[1]) as $a) $h .= '<li><a href="' . $a->getAttribute('href') . '">' . abr_e($txt($a)) . '</a></li>';
-	$h .= '</ul></div></section>';
 
 	/* belief */
 	foreach ($essays as $n => $c) {
@@ -379,20 +429,19 @@ function abr_shell(array $p, array $o) {
 	] as $s) $share .= '<a href="' . $s[2] . '"' . (strpos($s[2], 'http') === 0 ? ' target="_blank" rel="noopener"' : '') . '>' . abr_icon($s[0]) . $s[1] . '</a>';
 
 	return '<a class="skip" href="#main">' . abr_t('skip') . '</a>'
-	. '<div class="bar"><div class="wrap"><p class="motto">ভালবাসা সবার তরে, ঘৃণা নয় কারো ‘পরে</p>'
+	. '<header class="shell"><div class="bar"><div class="wrap"><p class="motto">ভালবাসা সবার তরে, ঘৃণা নয় কারো ‘পরে</p>'
 	. '<p class="arabic bism" lang="ar">بِسۡمِ اللّٰہِ الرَّحۡمٰنِ الرَّحِیۡمِ</p>'
 	. '<div class="prefs"><div class="seg" data-pill role="group" aria-label="' . abr_t('lang') . '"><a href="' . $url('bn') . $q . '" lang="bn" hreflang="bn" data-keep' . ($en ? '' : ' aria-current="true"') . '>বাংলা</a><a href="' . $url('en') . $q . '" lang="en" hreflang="en"' . ($en ? ' aria-current="true"' : '') . '>English</a></div>'
 	. '<button type="button" class="switch" role="switch" aria-checked="false" aria-label="' . abr_t('theme') . '"><span class="knob"><span class="swap">' . abr_icon('sun') . abr_icon('moon') . '</span></span></button></div></div></div>'
-	. '<header class="top"><div class="wrap"><a class="brand" href="' . $root . '"><img src="' . $o['assets'] . '/emblem.svg" alt="" width="48" height="48"><span><strong>আহ্‌মদীয়া বাংলা</strong><small>আহ্‌মদীয়া মুসলিম জামা’তের বাংলা ওয়েবসাইটের ভুবনে স্বাগতম</small></span></a>'
+	. '<div class="top"><div class="wrap"><a class="brand" href="' . $root . '"><img src="' . $o['assets'] . '/emblem.svg" alt="" width="48" height="48"><span><strong>আহ্‌মদীয়া বাংলা</strong><small>' . ABR_WELCOME . '</small></span></a>'
 	. '<nav id="nav" aria-label="' . abr_t('mainnav') . '"><ul data-pill>' . $nav . '</ul></nav>'
 	. '<div class="tools"><form class="find" action="' . $root . 'search/" method="get" role="search"><input type="search" name="q" placeholder="' . abr_t('search') . '" aria-label="' . abr_t('search') . '" autocomplete="off"><button type="submit" class="round" aria-label="' . abr_t('search') . '">' . abr_icon('search') . '</button><div class="pop hits" aria-live="polite"></div></form>'
 	. '<button type="button" class="round" data-menu="saved" aria-expanded="false" aria-controls="saved" aria-label="' . abr_t('bookmarks') . '">' . abr_icon('bookmark') . '<b class="count" hidden></b></button>'
-	. '<button type="button" class="round burger" aria-expanded="false" aria-controls="nav" aria-label="' . abr_t('menu') . '"><span></span><span></span><span></span></button></div></div></header>'
-	. '<div class="pop saved" id="saved" data-empty="' . abr_t('empty') . '"><h2>' . abr_t('saved') . '</h2><ol></ol></div><div class="pop share" id="share-menu">' . $share . '</div>'
-	. '<main id="main">' . $p['main'] . '</main>'
-	. ($p['home'] || $p['title'] && strpos($p['body'], 'error404') === false ? '<div class="wrap share-row"><p>' . abr_t('share') . '</p><div>' . preg_replace('~<a (href="[^"]*"[^>]*)>(<i.*?</i>)(.*?)</a>~', '<a class="btn-x" $1>$2<span class="lb">$3</span></a>', $share) . '</div></div>' : '')
-	. '<footer class="foot"><div class="wrap"><div class="foot-cols">' . $cols . '<div class="foot-social"><h2>Connect With Social Media</h2><div>' . $social . '</div></div></div><p class="copy">' . $copy . '</p></div></footer>'
-	. '<a class="to-top round" href="#" aria-label="' . abr_t('top') . '">' . abr_icon('arrow-up') . '</a>'
+	. '<button type="button" class="round burger" aria-expanded="false" aria-controls="nav" aria-label="' . abr_t('menu') . '"><span></span><span></span><span></span></button></div></div></div></header>'
+	. '<div class="pop saved" id="saved" role="region" aria-label="' . abr_t('bookmarks') . '" data-empty="' . abr_t('empty') . '"><h2>' . abr_t('saved') . '</h2><ol></ol></div><div class="pop share" id="share-menu" role="region" aria-label="' . abr_t('share') . '">' . $share . '</div>'
+	. '<main id="main" tabindex="-1">' . $p['main']
+	. ($p['home'] || $p['title'] && strpos($p['body'], 'error404') === false ? '<div class="wrap share-row"><p>' . abr_t('share') . '</p><div>' . preg_replace('~<a (href="[^"]*"[^>]*)>(<i.*?</i>)(.*?)</a>~', '<a class="btn-x" $1>$2<span class="lb">$3</span></a>', $share) . '</div></div>' : '') . '</main>'
+	. '<footer class="foot"><div class="wrap"><div class="foot-cols">' . $cols . '<div class="foot-social"><h2>Connect With Social Media</h2><div>' . $social . '</div></div></div><p class="copy">' . $copy . '</p></div><a class="to-top round" href="#" aria-label="' . abr_t('top') . '">' . abr_icon('arrow-up') . '</a></footer>'
 	. '<div class="toast" role="status"></div>';
 }
 
@@ -404,14 +453,25 @@ function abr_head($h, $page, $title, $image, $app, array $o) {
 	if (!$app) $h = preg_replace('~<link[^>]*(?:bootstrap\.min\.css|font-awesome|id=\'style-css\')[^>]*>~', '', $h);
 	else $h = preg_replace('~<link href="([^"]*bootstrap\.min\.css)" rel="stylesheet">~', '<style>@layer first,base;@import url("$1") layer(base);</style>', preg_replace('~<link[^>]*id=\'style-css\'[^>]*>~', '', $h));
 
+	// WordPress adds these to every page; no page here uses emoji pictures, and few use block styles.
+	$h = preg_replace('~<style id="wp-(?:emoji|img-auto)[^>]*>.*?</style>|<script[^>]*>(?:(?!</script>).)*wp-emoji(?:(?!</script>).)*</script>~s', '', $h);
+	if (!preg_match('~class="[^"]*wp-block-~', $page)) $h = preg_replace('~<style id="wp-block-library[^>]*>.*?</style>~s', '', $h);
+
+	// jQuery and the Quran app's loader hold up the first paint; keep them only where something could be using them.
+	$old = '~<script[^>]*id="(?:jquery-core|jquery-migrate|reactpress)-js"[^>]*></script>|<link[^>]*id=\'reactpress-css\'[^>]*>~';
+	$all = preg_replace($old, '', $h . $page . $o['tail']);
+	if (!$app && !preg_match('~jQuery|\$\(|<script[^>]*src=["\'][^"\']*/wp-(?:content/plugins|includes)/~', $all)) $h = preg_replace($old, '', $h);
+
 	$url  = $o['home'] . ($en ? '/en' : '') . $o['path'];
-	$name = $en ? 'Ahmadiyya Bangla' : 'আহ্‌মদীয়া বাংলা';
+	$name =$en ? 'Ahmadiyya Bangla' : 'আহ্‌মদীয়া বাংলা';
 	$t    = $title ? abr_text(preg_match('~<h1>(.*?)</h1>~s', $page, $m) ? $m[1] : $title) . ' | ' . $name : ($en ? 'Ahmadiyya Bangla | Ahmadiyya Muslim Jama‘at' : '');
 	if ($t !== '') $h = preg_replace_callback('~<title>.*?</title>~s', function () use ($t) { return '<title>' . abr_e($t) . '</title>'; }, $h);
 	else $t = preg_match('~<title>(.*?)</title>~s', $h, $m) ? abr_norm($m[1]) : $name;
 	$desc = '';
-	if (preg_match_all('~<p(?! class="(?:arabic|when|motto|copy))[^>]*>(.*?)</p>~s', substr($page, strpos($page, '<main')), $m)) foreach ($m[1] as $p) if (mb_strlen($p = abr_text($p)) > 60) { $desc = mb_substr($p, 0, 180); break; }
-	if ($desc) $h = preg_replace_callback('~<meta name="description"[^>]*>~', function () use ($desc) { return '<meta name="description" content="' . abr_e($desc) . '">'; }, $h);
+	if (preg_match_all('~<p(?=[\s>])(?! class="(?:arabic|when|motto|copy))[^>]*>(.*?)</p>~s', substr($page, strpos($page, '<main')), $m)) foreach ($m[1] as $p) if (mb_strlen($p = abr_text($p)) > 60) { $desc = mb_substr($p, 0, 180); break; }
+	if (!empty($o['front'])) $desc = $en ? 'Welcome to the Bangla website of the Ahmadiyya Muslim Jama‘at' : ABR_WELCOME;
+	if (!$desc) $desc = $t;
+	$h = preg_replace_callback('~<meta name="description"[^>]*>~', function () use ($desc) { return '<meta name="description" content="' . abr_e($desc) . '">'; }, $h);
 
 	$parent = $o['home'] . '/wp-content/themes/ahmadiyyabangla';
 	return '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark">'
@@ -420,10 +480,29 @@ function abr_head($h, $page, $title, $image, $app, array $o) {
 		. '<link rel="canonical" href="' . $url . '"><link rel="alternate" hreflang="bn" href="' . $o['home'] . $o['path'] . '"><link rel="alternate" hreflang="en" href="' . $o['home'] . '/en' . $o['path'] . '">'
 		. '<meta property="og:type" content="website"><meta property="og:site_name" content="' . $name . '"><meta property="og:title" content="' . abr_e($t) . '"><meta property="og:url" content="' . $url . '"><meta property="og:image" content="' . abr_e($image) . '">'
 		. ($desc ? '<meta property="og:description" content="' . abr_e($desc) . '">' : '') . '<meta name="twitter:card" content="summary_large_image">'
-		. '<link rel="preload" as="font" type="font/woff2" crossorigin href="' . $o['assets'] . '/fonts/anek-' . ($en ? 'lat' : 'bn') . '.woff2">'
+		. '<link rel="stylesheet" href="' . $o['assets'] . '/app.css?v=' . $o['ver'] . '">' . (strpos($page, '//img.youtube.com/') ? '<link rel="preconnect" href="https://img.youtube.com">' : '')
+		. '<link rel="preload" as="font" type="font/woff2" crossorigin href="' . $o['assets'] . '/fonts/sans-' . ($en ? 'lat' : 'bn') . '.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="' . $o['assets'] . '/fonts/serif-' . ($en ? 'lat' : 'bn') . '.woff2">'
 		// Both licensed faces are read from the site's own theme folder, never copied into this plugin.
 		. '<style>@font-face{font-family:ManzoorNaskh;src:url("' . $parent . '/fonts/ManzoorNaskh_QuranFont.ttf");font-display:swap}@font-face{font-family:JameelNoori;src:url("' . $parent . '/fonts/Jameel_Noori_Nastaleeq_Kasheeda.ttf");font-display:swap}</style>'
-		. '<link rel="stylesheet" href="' . $o['assets'] . '/app.css?v=' . $o['ver'] . '">';
+		. abr_data($t, $url, $image, $page, $o);
+}
+
+/** What the page is, for search engines. Only facts already printed on the page. */
+function abr_data($name, $url, $image, $page, array $o) {
+	$en  = $o['lang'] === 'en';
+	$org = ['@type' => 'Organization', 'name' => 'Ahmadiyya Muslim Community', 'url' => 'https://www.alislam.org/'];
+	$h1  = preg_match('~<h1>(.*?)</h1>~s', $page, $m) ? abr_text($m[1]) : $name;
+	$g   = [];
+	if (!empty($o['front'])) $g[] = ['@type' => 'WebSite', 'name' => $en ? 'Ahmadiyya Bangla' : 'আহ্‌মদীয়া বাংলা', 'url' => $url, 'inLanguage' => $o['lang'], 'publisher' => $org,
+		'potentialAction' => ['@type' => 'SearchAction', 'target' => $url . 'search/?q={q}', 'query-input' => 'required name=q']];
+	elseif (!empty($o['post'])) $g[] = ['@type' => 'WebPage', 'name' => $h1, 'url' => $url, 'inLanguage' => $o['lang'], 'primaryImageOfPage' => $image, 'publisher' => $org];
+	if (preg_match('~<nav class="crumb".*?</nav>~s', $page, $m) && preg_match_all('~<a href="([^"]+)"[^>]*>(.*?)</a>~s', $m[0], $a, PREG_SET_ORDER)) {
+		$l = [];
+		foreach ($a as $i => $x) $l[] = ['@type' => 'ListItem', 'position' => $i + 1, 'name' => abr_text($x[2]), 'item' => $x[1]];
+		$l[] = ['@type' => 'ListItem', 'position' => count($l) + 1, 'name' => $h1];
+		$g[] = ['@type' => 'BreadcrumbList', 'itemListElement' => $l];
+	}
+	return $g ? '<script type="application/ld+json">' . json_encode(['@context' => 'https://schema.org', '@graph' => $g], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) . '</script>' : '';
 }
 
 /* ---------- English ---------- */
@@ -464,6 +543,7 @@ function abr_word($s) {
 		$am = in_array($m[1], ['ভোর', 'সকাল']) && $h < 12 || $m[1] === 'দুপুর' && $h === 11 || $m[1] === 'রাত' && ($h === 12 || $h < 5);
 		return ($h > 12 ? $h - 12 : $h) . ':' . abr_digits($m[3]) . ($am ? ' am' : ' pm');
 	}
+	if (preg_match(abr_key('~^পড়তে লাগবে ([০-৯]+) মিনিট$~u'), $s, $m)) return abr_digits($m[1]) . ' minute read';
 	if (preg_match('~^([০-৯]+)তম$~u', $s, $m)) {
 		$n = (int) abr_digits($m[1]);
 		return $n . ($n % 100 > 10 && $n % 100 < 14 ? 'th' : (['th', 'st', 'nd', 'rd'][$n % 10] ?? 'th'));

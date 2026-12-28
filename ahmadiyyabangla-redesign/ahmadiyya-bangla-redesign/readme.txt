@@ -1,7 +1,7 @@
 === Ahmadiyya Bangla Redesign ===
 Requires at least: 5.6
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 
 New design, English version, dark mode and quick search for ahmadiyyabangla.org.
@@ -27,4 +27,4 @@ Pages whose full text has no English yet say so and link to the official English
 assets/search-en.json is the list the English search looks through. Rebuild it with tests/search.php.
 
 == Credits ==
-Anek Bangla and Anek Latin by Ek Type, SIL Open Font License. Icons from Lucide (ISC) and Simple Icons (CC0).
+Noto Sans Bengali and Noto Serif Bengali by the Noto Project, Inter by Rasmus Andersson, all SIL Open Font License. Icons from Lucide (ISC) and Simple Icons (CC0).
