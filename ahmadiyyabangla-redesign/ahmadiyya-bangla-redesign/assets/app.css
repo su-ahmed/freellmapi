@@ -391,3 +391,6 @@ p:empty{display:none}
 .wp-caption{max-width:100%}
 .body [style*="text-shadow"]{text-shadow:none!important}
 .page-head{display:flow-root}
+@media(min-width:1181px) and (max-width:1279px){.brand small{display:none}}
+/* the open search box slides over the menu instead of pushing it into the logo */
+@media(min-width:1181px){.find{transition:margin .45s var(--ease)}.find:is(.open,:focus-within){margin-inline-start:-17rem;z-index:5;background:var(--raise-2)}}
