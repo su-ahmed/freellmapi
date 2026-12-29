@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Ahmadiyya Bangla Redesign
  * Description: New design, English version (/en/), dark mode and faster search for ahmadiyyabangla.org. Works on top of the current theme and changes none of your content: deactivate it and the old site is back.
- * Version: 1.2.0
+ * Version: 1.3.0
  * Requires at least: 5.6
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
@@ -10,7 +10,7 @@
 
 if (!defined('ABSPATH')) exit;
 
-const ABR_VER = '1.2.0';
+const ABR_VER = '1.3.0';
 
 /** The part of the address after the site's own folder, or null outside it. */
 function abr_request_path() {

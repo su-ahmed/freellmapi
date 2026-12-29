@@ -52,6 +52,7 @@ function abr_build($html, array $o) {
 	if (!$home && !$app) list($title, $main) = abr_title($main, $crumb);
 
 	$ogImage = abr_image($main, $o);
+	if (!$home && !$app) list($o['line'], $main) = abr_strips($main);
 	if ($home) {
 		$fresh = empty($o['newest']) ? [] : $o['newest'];
 		foreach ($fresh as &$f) foreach ($f as &$i) $i['href'] = substr(abr_links('<a href="' . abr_e($i['href']) . '">', $o), 9, -2);
@@ -73,11 +74,16 @@ function abr_build($html, array $o) {
 		$left = abr_bangla_left($page);
 	}
 	if ($left > 350) $page = str_replace('<div class="body', '<div lang="bn" class="body', $page); // screen readers and browser translation need to know
+	$page = abr_ref($page);
 	$page = str_replace('<!--abr:notice-->', $left > 350 ? abr_notice($o) : '', $page);
+	if (!$app && strpos($page, 'btn-main') === false) $page = preg_replace('~<a class="btn(?=[^>]*href="[^"]*(?:/download/\?file=[^"]|alislam\.cloud))~', '$0 btn-main', $page, 1); // one main action on a page
 
 	// The first video still is usually the largest thing on screen: fetch it first, the rest when they come near.
 	$n = 0;
-	$page = preg_replace_callback('~<img (?=src="https://img\.youtube\.com[^>]*height="360")~', function () use (&$n) { return $n++ ? '<img loading="lazy" ' : '<img fetchpriority="high" '; }, $page);
+	$page = preg_replace_callback('~<img src="https://img\.youtube\.com/vi/([\w-]+)/hqdefault\.jpg"(?=[^>]*height="360")~', function ($m) use (&$n) {
+		if ($n++) return str_replace('<img', '<img loading="lazy"', $m[0]);
+		return str_replace('<img', '<img fetchpriority="high"', abr_sharp($m[0]));
+	}, $page);
 
 	$h   = abr_head($head[1], $page, $title, $ogImage, $app, $o + ['front' => $home, 'post' => strpos($body, 'single') !== false, 'tail' => $tail]);
 	$bs  = $app || strpos($page, 'data-bs-toggle') !== false || strpos($page, 'data-bs-ride') !== false;
@@ -108,7 +114,7 @@ function abr_t($k) {
 		'copy' => 'লিংক কপি করুন', 'copied' => 'কপি হয়েছে', 'top' => 'উপরে যান', 'all' => 'সব দেখুন',
 		'prev' => 'আগের', 'next' => 'পরের', 'play' => 'ভিডিও চালান', 'skip' => 'মূল অংশে যান',
 		'empty' => 'এখনও কিছু সংরক্ষণ করা হয়নি। যেকোনো পাতায় “সংরক্ষণ করুন” চাপলে তা এখানে থাকবে।',
-		'none' => 'এখনও পাওয়া যায়নি', 'link' => 'এই পাতার লিংক', 'map' => 'মানচিত্র', 'form' => 'যোগাযোগ ফর্ম', 'read' => 'পড়তে লাগবে', 'min' => 'মিনিট', 'mainnav' => 'প্রধান মেন্যু', 'bookmarks' => 'সংরক্ষিত পাতা', 'hold' => 'চলমান সারি থামান',
+		'none' => 'এখনও পাওয়া যায়নি', 'link' => 'এই পাতার লিংক', 'map' => 'মানচিত্র', 'form' => 'যোগাযোগ ফর্ম', 'read' => 'পড়তে লাগবে', 'min' => 'মিনিট', 'mainnav' => 'প্রধান মেন্যু', 'bookmarks' => 'সংরক্ষিত পাতা', 'connect' => 'সামাজিক যোগাযোগ মাধ্যমে যুক্ত হোন',
 	];
 	return $t[$k];
 }
@@ -151,6 +157,50 @@ function abr_title($main, $crumb) {
 	return [abr_crumb($crumb), $main];
 }
 function abr_crumb($crumb) { return preg_match('~breadcrumb-item active">(.*?)</li>~s', $crumb, $m) ? strip_tags($m[1]) : ''; }
+
+/**
+ * Words that were painted into banner pictures, by file name, so they can be real text.
+ * Home slider: line above, title, line below, picture, focus (how far across to look, and how much of the painted frame to trim).
+ * A new slider banner needs a line here; until then its whole picture is shown beside its description.
+ */
+function abr_banners() {
+	$up = 'https://www.ahmadiyyabangla.org/wp-content/uploads/'; $th = 'https://www.ahmadiyyabangla.org/wp-content/themes/ahmadiyyabangla/images/';
+	return [
+		'Qadian-Jalsa-Banner-background-2026.png' => ['', 'কাদিয়ান সালানা জলসা ২০২৬', '২৫, ২৬, ২৭শে ডিসেম্বর', '', '97%;--z:1.14'],
+		'Friday-Sermon-Slider-Temp.png' => ['', '', '', '', '16%;--z:1.13'],
+		'quran-app.png' => ['কুরআন মজীদ (বাংলা অনুবাদ ও সংক্ষিপ্ত ব্যাখ্যা)', 'নতুন সংযোজিত ফিচার', 'ভূমিকা | সূরা | পারা | বিষয় নির্দেশিকা', $th . 'alquran2.jpg'],
+		'Web_Slider_Masih_730X240.jpeg' => ['হযরত মির্যা গোলাম আহমদ (আ.)', 'প্রতিশ্রুত মসীহ্ ও ইমাম মাহদী', "আহমদীয়া মুসলিম জামা’তের পবিত্র প্রতিষ্ঠাতা\nশেষ যুগের প্রতিশ্রুত মহাপুরুষ যিনি মানবজাতিকে ঐক্যবদ্ধ করবেন", $th . 'messiah.jpg'],
+		'slider-barahine-ahmadiyya-v3.png' => ['হযরত মসীহ্ মওউদ (আ:) রচিত ঐতিহাসিক পুস্তক', 'বারাহীনে আহমদীয়া', '১ম, ২য় ও ৩য় এবং ৪র্থ খণ্ড বাংলায় অনূদিত হয়েছে', $up . 'Barahin_e_Ahmadiyya_Part_1_2.jpg'],
+	];
+}
+
+/** The old strips repeat the page title as a picture. They go; whatever else they said stays as text. Returns the line for under the title, and the page. */
+function abr_strips($main) {
+	static $t = [
+		'banner-alquran.jpg' => ['আল্ কুরআন', 'মহান আল্লাহ্‌র পবিত্র বাণী'], 'banner-friday-sermons.jpg' => ['', 'নতুন এবং পুরাতন'], 'banner-khilafat.jpg' => ['', 'নবুয়তের প্রতিনিধি'],
+		'banner-masih.jpg' => ['', 'হযরত মির্যা গোলাম আহমদ কাদিয়ানী (আঃ) (১৮৩৫–১৯০৮)'], 'banner-ramadan.gif' => ['', 'বরকত ও কল্যানমন্ডিত মাস'], 'banner-jesus.png' => ['', ''], 'banner-eid.png' => ['ঈদের খুতবা', ''],
+		// this strip held a verse, set here letter for letter as it was drawn
+		'banner-holyprophet.jpg' => ['', '', '<div class="card"><div class="card-body bg-dark text-white text-start"><p class="arabic" lang="ar">وَمَآ اَرْسَلْنٰكَ اِلَّا رَحْمَةً لِّلْعٰلَمِيْنَ</p><p>আর আমরা তোমাকে গোটা বিশ্বের জন্য কেবল রহমতস্বরূপই প্রেরণ করেছি</p><p class="text-end">(সূরা আম্বিয়া: ১০৮)</p></div></div>'],
+	];
+	$line = '';
+	$main = preg_replace_callback('~(?:<p[^>]*>\s*)?<img[^>]*src="[^"]*/(banner-[a-z-]+\.(?:jpg|png|gif))"[^>]*>(?:\s*</p>)?~', function ($m) use ($t, &$line, $main) {
+		if (!isset($t[$m[1]])) return $m[0];
+		$b = $t[$m[1]];
+		if (abr_text(substr($main, 0, strpos($main, $m[0]))) === '') { $line = $b[1]; return isset($b[2]) ? $b[2] : ''; }
+		return ($b[0] ? '<h2 class="part">' . $b[0] . '</h2>' : '') . ($b[1] ? '<p>' . $b[1] . '</p>' : ''); // further down it opens a new part of the page
+	}, $main);
+	return [$line, $main];
+}
+
+/** A large video still needs the sharp picture; phones get the middle size. Where YouTube has none it answers with one 120 pixels wide, and the ordinary one is taken instead. */
+function abr_sharp($img) {
+	return preg_replace('~"(https://img\.youtube\.com/vi/[\w-]+/)(?:hqdefault|0)\.jpg"~', '"$1maxresdefault.jpg" srcset="$1sddefault.jpg 640w, $1maxresdefault.jpg 1280w" sizes="(max-width: 900px) 213px, 780px" onload="this.naturalWidth<200&&(this.srcset=\'\',this.src=this.src.replace(\'maxres\',\'hq\'))"', $img, 1);
+}
+
+/** A reference that runs on at the end of a translation gets a line of its own. */
+function abr_ref($s) {
+	return preg_replace('~(<p class="arabic[^>]*>[^<]*</p>\s*<p[^>]*>[^<]{20,}?)\s*(?:<i>\s*)?(\([^()<]{2,60}[:ঃ]\s*[০-৯0-9][০-৯0-9\s,–-]*\))(?:\s*</i>)?\s*</p>~u', '$1<span class="ref">$2</span></p>', $s);
+}
 
 /** Repairs in the old markup that only show up with a keyboard or a screen reader. The words stay as they are. */
 function abr_repair($s, $title) {
@@ -213,8 +263,11 @@ function abr_media($s) {
 	}, $s);
 	$s = preg_replace('~<div class="modal fade"(?![^>]*tabindex)~', '$0 tabindex="-1"', $s); // without this Escape does not close it
 	$s = str_replace('class="ratio ratio-16x9 w-100"', 'class="ratio ratio-16x9"', $s);
-	// Buttons that point at no file say so in words instead of only looking faded.
-	$s = preg_replace('~<a class="btn[^"]*disabled"[^>]*>(.*?)</a>~s', '<span class="btn off">$1<small>' . abr_t('none') . '</small></span>', $s);
+	// Buttons that point at no file become one small line of words.
+	$s = preg_replace_callback('~(?:<a class="btn[^"]*disabled"[^>]*>(?:(?!</a>).)*</a>\s*)+~s', function ($m) {
+		preg_match_all('~<a[^>]*>(.*?)</a>~s', $m[0], $a);
+		return '<p class="none-yet"><span>' . implode('</span>, <span>', array_map('abr_text', $a[1])) . '</span>: <span>' . abr_t('none') . '</span></p>';
+	}, $s);
 	return preg_replace('~<table\b.*?</table>~s', '<div class="table-wrap">$0</div>', $s);
 }
 
@@ -266,7 +319,7 @@ function abr_page($title, $crumb, $main, $body, array $o) {
 	if (strpos($body, 'error404') !== false) $main .= '<p><a class="btn btn-main" href="' . $o['home'] . ($o['lang'] === 'en' ? '/en' : '') . '/">প্রচ্ছদ</a></p>';
 	$list = in_array($type, ['jumuarkhutba_archives', 'press_archives'], true) ? ' list' : '';
 	return '<div class="wrap sheet t-' . $type . ($single ? ' is-single' : '') . ($words > 700 ? ' is-long' : '') . '">'
-		. '<header class="page-head" data-url="' . $o['home'] . ($o['lang'] === 'en' ? '/en' : '') . $o['path'] . '">' . $crumb . $h1 . $date . ($title && strpos($body, 'error404') === false ? abr_actions($single) : '') . '</header>'
+		. '<header class="page-head" data-url="' . $o['home'] . ($o['lang'] === 'en' ? '/en' : '') . $o['path'] . '">' . $crumb . $h1 . (empty($o['line']) ? '' : '<p class="sub">' . $o['line'] . '</p>') . $date . ($title && strpos($body, 'error404') === false ? abr_actions($single) : '') . '</header>'
 		. '<!--abr:notice--><div class="body' . $list . '">' . $main . '</div></div>';
 }
 
@@ -331,16 +384,10 @@ function abr_home($main, array $newest = []) {
 	$pic  = function ($i, $c = 'shot') { return '<a class="' . $c . '" href="' . $i['href'] . '" tabindex="-1" aria-hidden="true"><img src="' . abr_e($i['img']) . '" alt="" loading="lazy"></a>'; };
 	$when = function ($i) { return $i['date'] ? '<p class="when">' . abr_e($i['date']) . '</p>' : ''; };
 
-	/* rows that flow from right to left; without JavaScript, or with reduced motion, they are plain sideways lists */
-	$flow = function ($k, $card) use ($feeds, $newest, $head) {
-		$f = $feeds[$k]; $seen = array_column($f['items'], 'href');
-		foreach (isset($newest[$k]) ? $newest[$k] : [] as $i) {
-			if (in_array($i['href'], $seen, true)) continue;
-			$f['items'][] = $i + ['set' => '', 'date' => $i['day'] ? abr_day($i['day']) : ''];
-		}
-		$h = '<div class="wrap">' . $head($f, '<button type="button" class="round hold" aria-pressed="false" aria-label="' . abr_t('hold') . '" hidden><span class="swap">' . abr_icon('pause') . abr_icon('play') . '</span></button>') . '</div><div class="flow"><ul>';
-		foreach ($f['items'] as $i) $h .= '<li>' . $card($i) . '</li>';
-		return $h . '</ul></div>';
+	$fresh = function ($k, $n) use ($feeds, $newest) {
+		$l = $feeds[$k]['items']; $seen = array_column($l, 'href');
+		foreach (isset($newest[$k]) ? $newest[$k] : [] as $i) if (!in_array($i['href'], $seen, true)) $l[] = $i + ['set' => '', 'date' => $i['day'] ? abr_day($i['day']) : ''];
+		return array_slice($l, 0, $n);
 	};
 	$story = function ($i) use ($pic, $when) { return '<article>' . $pic($i) . '<div>' . $when($i) . '<h3><a href="' . $i['href'] . '">' . abr_e($i['name']) . '</a></h3></div></article>'; };
 
@@ -349,54 +396,57 @@ function abr_home($main, array $newest = []) {
 	$yt = preg_match('~/vi/([\w-]{11})/~', $s['img'], $m) ? $m[1] : '';
 	$dir = '';
 	foreach ($q('.//a', $widgets[1]) as $a) $dir .= '<li><a href="' . $a->getAttribute('href') . '">' . abr_e($txt($a)) . '</a></li>';
-	$h = '<section class="hero spot"><div class="wrap"><h1>' . ABR_WELCOME . '</h1>'
-		. '<div class="library"><h2>' . abr_e($txt($one('.//h3', $widgets[1]))) . '</h2><ul>' . $dir . '</ul></div>'
-		. '<div class="week"><div class="week-t"><h2><a href="' . $s['href'] . '">' . abr_e($s['name']) . '</a></h2>'
-		. '<p class="hero-m"><a href="' . $k['more'] . '">' . abr_e($k['name']) . '</a><time>' . abr_e($s['date']) . '</time></p>'
-		. '<a class="btn btn-main magnetic" href="' . $s['href'] . '">বিস্তারিত</a></div><div class="hero-v">'
-		. ($yt ? '<div class="ratio ratio-16x9"><iframe src="https://www.youtube.com/embed/' . $yt . '" title="' . abr_e($s['name']) . '"></iframe></div>' : $pic($s)) . '</div></div></div></section>';
+	$h = '<section class="hero"><div class="wrap"><h1>' . ABR_WELCOME . '</h1><h2><a href="' . $s['href'] . '">' . abr_e($s['name']) . '</a></h2><div class="hero-v">'
+		. ($yt ? '<div class="ratio ratio-16x9"><iframe src="https://www.youtube.com/embed/' . $yt . '" title="' . abr_e($s['name']) . '"></iframe></div>' : $pic($s)) . '</div>'
+		. '<div class="hero-m"><p><a href="' . $k['more'] . '">' . abr_e($k['name']) . '</a></p><time>' . abr_e($s['date']) . '</time><a class="btn btn-main" href="' . $s['href'] . '">বিস্তারিত</a></div></div></section>'
+		. '<section class="library"><div class="wrap"><h2>' . abr_e($txt($one('.//h3', $widgets[1]))) . '</h2><ul>' . $dir . '</ul></div></section>';
 
-	/* announcements */
-	$h .= '<section class="wrap slides" aria-roledescription="carousel"><div class="rail" tabindex="0">';
-	foreach ($slides as $at => $sl) {
+	/* announcements: real words beside a photo */
+	$known = abr_banners();
+	$h .= '<section class="wrap news"><ul>';
+	foreach ($slides as $sl) {
 		$img = $one('.//img', $sl); $a = $one('.//a', $sl);
 		if (!$img || !$a) return null;
+		$src = $img->getAttribute('src'); $b = isset($known[basename($src)]) ? $known[basename($src)] : null;
 		$cap = $one(".//*[{$has('jk-slider')}]", $sl);
-		$h .= '<a class="slide' . ($cap ? ' has-cap' : '') . '" href="' . $a->getAttribute('href') . '"><img src="' . abr_e($img->getAttribute('src')) . '" alt="' . abr_e($img->getAttribute('alt')) . '" width="730" height="240"' . ($at > 1 ? ' loading="lazy"' : '') . '>';
-		if ($cap) $h .= '<span class="cap"><span>' . abr_e($txt($one('.//p', $cap))) . '</span><strong>' . abr_e($txt($one('.//h2', $cap))) . '</strong></span>';
-		$h .= '<span class="btn btn-sm">' . abr_e($txt($a)) . '</span></a>';
+		if ($cap) { $b[0] = $txt($one('.//p', $cap)); $b[1] = $txt($one('.//h2', $cap)); }
+		$alt = $img->getAttribute('alt');
+		$h .= '<li' . ($b ? '' : ' class="whole"') . '><a href="' . $a->getAttribute('href') . '"><span class="pic' . (empty($b[4]) ? '' : ' cut" style="--x:' . $b[4]) . '"><img src="' . abr_e(empty($b[3]) ? $src : $b[3]) . '" alt="' . abr_e($alt) . '" loading="lazy"></span><span class="say">'
+			. (empty($b[0]) ? '' : '<span>' . abr_e($b[0]) . '</span>') . '<strong>' . abr_e(empty($b[1]) ? $alt : $b[1]) . '</strong>' . (empty($b[2]) ? '' : '<span>' . $b[2] . '</span>') . '<span class="more">' . abr_e($txt($a)) . '</span></span></a></li>';
 	}
-	$h .= '</div><div class="rail-nav"><button type="button" class="round" data-go="-1" aria-label="' . abr_t('prev') . '">' . abr_icon('chevron-left') . '</button><button type="button" class="round" data-go="1" aria-label="' . abr_t('next') . '">' . abr_icon('angle-double-right') . '</button></div></section>';
+	$h .= '</ul></section>';
 
 	/* the Khalifa: portrait, this week, addresses */
 	$pa = $one('.//img', $widgets[0]); $pl = $one('.//p//a', $widgets[0]);
-	$h .= '<section class="wrap duo"><a class="portrait" href="' . $pl->getAttribute('href') . '"><img src="' . abr_e($pa->getAttribute('src')) . '" alt="' . abr_e($pa->getAttribute('alt')) . '" loading="lazy" width="1024" height="524"><span class="glass">' . abr_e($txt($pl)) . '</span></a><div class="stack">';
-	$h .= $head($feeds['this-week-with-huzoor']) . $story($feeds['this-week-with-huzoor']['items'][0]) . '</div></section>'
-		. '<section class="flows talks">' . $flow('addresses-by-khalifatul-masih', $story) . '</section>'
-		. '<section class="flows press">' . $flow('press', $story) . '</section>';
+	$h .= '<section class="wrap duo"><a class="portrait" href="' . $pl->getAttribute('href') . '"><img src="' . abr_e($pa->getAttribute('src')) . '" alt="' . abr_e($pa->getAttribute('alt')) . '" loading="lazy" width="1024" height="524"><span>' . abr_e($txt($pl)) . '</span></a><div class="stack">'
+		. $head($feeds['this-week-with-huzoor']) . $story($feeds['this-week-with-huzoor']['items'][0]) . '</div></section>';
+	$l = $fresh('addresses-by-khalifatul-masih', 5);
+	$h .= '<section class="wrap talks">' . $head($feeds['addresses-by-khalifatul-masih']) . '<div>' . abr_sharp($story(array_shift($l))) . ($l ? '<ul>' : '');
+	foreach ($l as $i) $h .= '<li><a href="' . $i['href'] . '">' . ($i['date'] ? '<time>' . abr_e($i['date']) . '</time>' : '') . '<span>' . abr_e($i['name']) . '</span></a></li>';
+	$h .= ($l ? '</ul>' : '') . '</div></section>';
 
-	/* books and articles */
-	$h .= '<section class="flows shelf">' . $flow('library', function ($i) use ($full) {
-		return '<a href="' . $i['href'] . '"><img src="' . abr_e($full($i)) . '" alt="" loading="lazy" width="450" height="700"><span>' . abr_e($i['name']) . '</span></a>';
-	}) . '<div class="wrap reads">' . $head($feeds['article']) . '<ul class="lines">';
+	/* press: a dated list */
+	$h .= '<section class="wrap press">' . $head($feeds['press']) . '<ul>';
+	foreach ($fresh('press', 6) as $i) $h .= '<li><a href="' . $i['href'] . '"><time>' . abr_e($i['date']) . '</time><span>' . abr_e($i['name']) . '</span><img src="' . abr_e($i['img']) . '" alt="" loading="lazy"></a></li>';
+	$h .= '</ul></section>';
+
+	/* books on a still shelf, and articles */
+	$h .= '<section class="shelf"><div class="wrap">' . $head($feeds['library'], '<div class="go"><button type="button" class="round" data-go="-1" aria-label="' . abr_t('prev') . '">' . abr_icon('chevron-left') . '</button><button type="button" class="round" data-go="1" aria-label="' . abr_t('next') . '">' . abr_icon('chevron-left') . '</button></div>') . '<ul class="books" tabindex="0" aria-label="' . abr_e($feeds['library']['name']) . '">';
+	foreach ($fresh('library', 10) as $i) $h .= '<li><a href="' . $i['href'] . '"><img src="' . abr_e($full($i)) . '" alt="" loading="lazy" width="450" height="700"><span>' . abr_e($i['name']) . '</span></a></li>';
+	$h .= '</ul>' . $head($feeds['article']) . '<ul class="lines">';
 	foreach ($feeds['article']['items'] as $i) $h .= '<li><a href="' . $i['href'] . '">' . abr_e($i['name']) . '</a></li>';
 	$h .= '</ul><a class="btn" href="' . $news->getAttribute('href') . '">' . abr_e($txt($news)) . '</a></div></section>';
 
-	/* belief */
-	foreach ($essays as $n => $c) {
-		$img = $one('.//img', $c); $a = $one(".//*[{$has('card-footer')}]//a", $c);
-		$h .= '<section class="wrap essay' . ($n ? ' flip' : '') . '"><img src="' . abr_e($img->getAttribute('src')) . '" alt="' . abr_e($img->getAttribute('alt')) . '" loading="lazy"><div><h2>' . abr_e($txt($one('.//h2', $c))) . '</h2>';
-		foreach ($q('.//p[not(img)]', $c) as $p) $h .= '<p>' . $raw($p) . '</p>';
-		$h .= '<a class="btn" href="' . $a->getAttribute('href') . '">' . abr_e($txt($a)) . '</a></div></section>';
+	/* belief: two photos, then one list. The whole row is the link; the text is cut to two lines on screen only. */
+	$pics = ''; $rows = '';
+	foreach (array_merge($essays, $topics) as $c) {
+		$img = $one('.//p//img|.//img', $c); $a = $one(".//*[{$has('card-footer')}]//a", $c); $t = $one('.//h2|.//h3', $c);
+		if ($img) $pics .= '<a href="' . $a->getAttribute('href') . '" tabindex="-1"><img src="' . abr_e($img->getAttribute('src')) . '" alt="' . abr_e($img->getAttribute('alt')) . '" loading="lazy"></a>';
+		$rows .= '<li><h2><a href="' . $a->getAttribute('href') . '">' . abr_e($txt($t)) . '</a></h2><div>';
+		foreach ($q(".//*[{$has('card-body')}]//p[not(img)]", $c) as $p) $rows .= '<p>' . $raw($p) . ' </p>';
+		$rows .= '</div></li>';
 	}
-	$h .= '<section class="wrap topics">';
-	foreach ($topics as $c) {
-		$a = $one(".//*[{$has('card-footer')}]//a", $c);
-		$h .= '<article><h3>' . abr_e($txt($one('.//h3', $c))) . '</h3>';
-		foreach ($q(".//*[{$has('card-body')}]//p", $c) as $p) $h .= '<p>' . $raw($p) . '</p>';
-		$h .= '<a class="btn" href="' . $a->getAttribute('href') . '">' . abr_e($txt($a)) . '</a></article>';
-	}
-	$h .= '</section>';
+	$h .= '<section class="wrap belief"><div class="pics">' . $pics . '</div><ul>' . $rows . '</ul></section>';
 
 	/* other sites */
 	$h .= '<section class="wrap sites"><h2>' . abr_e($txt($one('.//h3', $widgets[2]))) . '</h2><div>';
@@ -432,7 +482,10 @@ function abr_shell(array $p, array $o) {
 	$cols = ''; $social = ''; $copy = '';
 	if (preg_match_all('~<h2>(.*?)</h2>.*?(<ul>.*?</ul>)~s', $foot, $m, PREG_SET_ORDER)) foreach ($m as $c) $cols .= '<div><h2>' . $c[1] . '</h2>' . $c[2] . '</div>';
 	if (preg_match_all('~<a class="btn btn-outline-dark btn-sm" href="([^"]*)"[^>]*>(<i.*?</i>)</a>~s', $foot, $m, PREG_SET_ORDER)) foreach ($m as $a)
-		$social .= '<a class="btn-x" href="' . $a[1] . '" target="_blank" rel="noopener">' . $a[2] . '<span class="lb">' . (strpos($a[2], 'facebook') ? 'Facebook' : (strpos($a[2], 'twitter') ? 'X' : (strpos($a[2], 'instagram') ? 'Instagram' : 'YouTube'))) . '</span></a>';
+	{
+		$n = strpos($a[2], 'facebook') ? 'Facebook' : (strpos($a[2], 'twitter') ? 'X' : (strpos($a[2], 'instagram') ? 'Instagram' : 'YouTube'));
+		$social .= '<a href="' . $a[1] . '" target="_blank" rel="noopener" aria-label="' . $n . '" title="' . $n . '">' . $a[2] . '</a>';
+	}
 	if (preg_match('~Copyright.*?(?=</p>)~s', $foot, $m)) $copy = $m[0];
 
 	$here  = rawurlencode($url($o['lang']));
@@ -445,20 +498,24 @@ function abr_shell(array $p, array $o) {
 		['gmail', 'Gmail', "https://mail.google.com/mail/?view=cm&amp;su=$t&amp;body=$here"], ['envelope', 'Email', "mailto:?subject=$t&amp;body=$here"],
 	] as $s) $share .= '<a href="' . $s[2] . '"' . (strpos($s[2], 'http') === 0 ? ' target="_blank" rel="noopener"' : '') . '>' . abr_icon($s[0]) . $s[1] . '</a>';
 
+	$motto  = '<p class="motto">ভালবাসা সবার তরে, ঘৃণা নয় কারো ‘পরে</p>';
+	$switch = '<button type="button" class="switch" role="switch" aria-checked="false" aria-label="' . abr_t('theme') . '"><span class="knob"><span class="swap">' . abr_icon('sun') . abr_icon('moon') . '</span></span></button>';
 	return '<a class="skip" href="#main">' . abr_t('skip') . '</a>'
-	. '<header class="shell"><div class="bar"><div class="wrap"><p class="motto">ভালবাসা সবার তরে, ঘৃণা নয় কারো ‘পরে</p>'
+	. '<header class="shell"><div class="bar"><div class="wrap">' . $motto
 	. '<p class="arabic bism" lang="ar">بِسۡمِ اللّٰہِ الرَّحۡمٰنِ الرَّحِیۡمِ</p>'
 	. '<div class="prefs"><div class="seg" data-pill role="group" aria-label="' . abr_t('lang') . '"><a href="' . $url('bn') . $q . '" lang="bn" hreflang="bn" data-keep' . ($en ? '' : ' aria-current="true"') . '>বাংলা</a><a href="' . $url('en') . $q . '" lang="en" hreflang="en"' . ($en ? ' aria-current="true"' : '') . '>English</a></div>'
-	. '<button type="button" class="switch" role="switch" aria-checked="false" aria-label="' . abr_t('theme') . '"><span class="knob"><span class="swap">' . abr_icon('sun') . abr_icon('moon') . '</span></span></button></div></div></div>'
-	. '<div class="top' . ($p['home'] ? ' over' : '') . '"><div class="wrap"><a class="brand" href="' . $root . '"><img src="' . $o['assets'] . '/emblem.svg" alt="" width="48" height="48"><span><strong>আহ্‌মদীয়া বাংলা</strong><small>' . ABR_WELCOME . '</small></span></a>'
-	. '<nav id="nav" aria-label="' . abr_t('mainnav') . '"><ul data-pill>' . $nav . '</ul></nav>'
+	. $switch . '</div></div></div>'
+	. '<div class="top"><div class="wrap"><a class="brand" href="' . $root . '"><img src="' . $o['assets'] . '/emblem.svg" alt="" width="48" height="48"><span><strong>আহ্‌মদীয়া বাংলা</strong><small>' . ABR_WELCOME . '</small></span></a>'
+	. '<nav id="nav" aria-label="' . abr_t('mainnav') . '"><ul data-pill>' . $nav . '</ul><div class="nav-more">' . $motto . $switch . '</div></nav>'
 	. '<div class="tools"><form class="find" action="' . $root . 'search/" method="get" role="search"><input type="search" name="q" placeholder="' . abr_t('search') . '" aria-label="' . abr_t('search') . '" autocomplete="off"><button type="submit" class="round" aria-label="' . abr_t('search') . '">' . abr_icon('search') . '</button><div class="pop hits" aria-live="polite"></div></form>'
 	. '<button type="button" class="round" data-menu="saved" aria-expanded="false" aria-controls="saved" aria-label="' . abr_t('bookmarks') . '">' . abr_icon('bookmark') . '<b class="count" hidden></b></button>'
 	. '<button type="button" class="round burger" aria-expanded="false" aria-controls="nav" aria-label="' . abr_t('menu') . '"><span></span><span></span><span></span></button></div></div></div></header>'
 	. '<div class="pop saved" id="saved" role="region" aria-label="' . abr_t('bookmarks') . '" data-empty="' . abr_t('empty') . '"><h2>' . abr_t('saved') . '</h2><ol></ol></div><div class="pop share" id="share-menu" role="region" aria-label="' . abr_t('share') . '">' . $share . '</div>'
 	. '<main id="main" tabindex="-1">' . $p['main']
-	. ($p['home'] || $p['title'] && strpos($p['body'], 'error404') === false ? '<div class="wrap share-row"><p>' . abr_t('share') . '</p><div>' . preg_replace('~<a (href="[^"]*"[^>]*)>(<i.*?</i>)(.*?)</a>~', '<a class="btn-x" $1>$2<span class="lb">$3</span></a>', $share) . '</div></div>' : '') . '</main>'
-	. '<footer class="foot"><div class="wrap"><div class="foot-cols">' . $cols . '<div class="foot-social"><h2>Connect With Social Media</h2><div>' . $social . '</div></div></div><p class="copy">' . $copy . '</p></div><a class="to-top round" href="#" aria-label="' . abr_t('top') . '">' . abr_icon('arrow-up') . '</a></footer>'
+	. '</main>'
+	. '<footer class="foot"><div class="wrap"><div class="foot-cols">' . $cols . '</div><div class="foot-row">'
+	. ($p['home'] || $p['title'] && strpos($p['body'], 'error404') === false ? '<div><h2>' . abr_t('share') . '</h2>' . preg_replace('~<a (href="[^"]*"[^>]*)>(<i.*?</i>)(.*?)</a>~', '<a $1 aria-label="$3" title="$3">$2</a>', $share) . '</div>' : '')
+	. '<div><h2>' . abr_t('connect') . '</h2>' . $social . '</div></div><div class="foot-end"><p class="copy">' . $copy . '</p><a class="to-top round" href="#" aria-label="' . abr_t('top') . '">' . abr_icon('arrow-up') . '</a></div></div></footer>'
 	. '<div class="toast" role="status"></div>';
 }
 
